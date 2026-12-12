@@ -1,9 +1,31 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Classic 62 • Ultra-Wideband FM (64.0 – 124.0 MHz)</title>
+  <title>fatur62 classic FM</title>
+
+  <!--
+    PENTING UNTUK PREVIEW GAMBAR WHATSAPP (OPEN GRAPH):
+    1. Klik tombol "📲 Bagikan WA" di aplikasi, lalu klik "🖼️ Unduh og-radio.png (Untuk Hosting)".
+    2. Upload file og-radio.png tersebut ke folder hosting yang sama dengan index.html (GitHub Pages / Netlify / Vercel).
+    3. Ganti "DOMAIN-KAMU.com" di bawah ini dengan alamat domain HTTPS asli kamu agar crawler WhatsApp
+       menampilkan gambar radio berukuran besar di posisi paling atas kartu tautan.
+  -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="fatur62 classic FM — Radio FM Analog Klasik Ultra-Wideband" />
+  <meta property="og:description" content="Dengarkan puluhan stasiun radio FM Indonesia dengan sensasi tuner analog klasik 64.0–124.0 MHz, efek kresek-kresek FM, dan Turbo Pre-Warming instan." />
+  <meta property="og:image" content="https://DOMAIN-KAMU.com/og-radio.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="fatur62 classic FM — Radio FM Analog Klasik Ultra-Wideband" />
+  <meta name="twitter:description" content="Dengarkan puluhan stasiun radio FM Indonesia dengan sensasi tuner analog klasik 64.0–124.0 MHz, efek kresek-kresek FM, dan Turbo Pre-Warming instan." />
+  <meta name="twitter:image" content="https://DOMAIN-KAMU.com/og-radio.png" />
+
   <!-- Google Fonts opsional dengan fallback sistem yang bersih -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -322,9 +344,9 @@
 
     .emblem-title {
       font-family: 'Cinzel', Georgia, serif;
-      font-size: 11px;
+      font-size: clamp(9px, 2.4vw, 13.5px);
       font-weight: 700;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.8px;
       color: #1e293b;
       line-height: 1.15;
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
@@ -335,13 +357,12 @@
       font-family: 'Share Tech Mono', monospace;
       font-size: 7.5px;
       font-weight: 700;
-      letter-spacing: 0.24em;
+      letter-spacing: 0.2em;
       color: #475569;
       margin-top: 1px;
     }
 
     @media (min-width: 640px) {
-      .emblem-title { font-size: 13px; }
       .emblem-sub { font-size: 8.5px; }
     }
 
@@ -1283,6 +1304,46 @@
       margin-top: 12px;
     }
 
+    /* WhatsApp Share Preview Bubble */
+    .wa-preview-bubble {
+      background: #0b141a;
+      border: 1px solid #233138;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .wa-preview-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #141210;
+      border-bottom: 1px solid #233138;
+    }
+
+    .wa-preview-caption {
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #e9edef;
+      line-height: 1.5;
+      white-space: pre-line;
+      background: #005c4b;
+    }
+
+    .wa-actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wa-btn-full {
+      width: 100%;
+      justify-content: center;
+      padding: 10px 14px;
+      font-size: 12.5px;
+    }
+
     .hidden { display: none !important; }
     .spin { animation: spinAnim 0.9s linear infinite; }
     @keyframes spinAnim { to { transform: rotate(360deg); } }
@@ -1333,7 +1394,7 @@
               <div id="grilleSlats" class="grille-slats"></div>
 
               <div class="chrome-emblem">
-                <span class="emblem-title">CLASSIC 62 &bull; ULTRA FM</span>
+                <span class="emblem-title">fatur62 classic FM</span>
                 <span class="emblem-sub">64.0 – 124.0 MHz</span>
               </div>
             </div>
@@ -1613,18 +1674,19 @@
   <div id="readmeModal" class="modal-backdrop">
     <div class="modal-card">
       <div class="modal-header">
-        <h2 class="modal-title">📖 Baca Saya &bull; Classic 62 Ultra-Wideband FM</h2>
+        <h2 class="modal-title">📖 Baca Saya &bull; fatur62 classic FM</h2>
         <button id="btnCloseReadme" type="button" class="modal-close">&times;</button>
       </div>
       <div style="font-size:12.5px; line-height:1.55; display:flex; flex-direction:column; gap:10px;">
-        <p><strong>Classic 62 • Ultra-Wideband FM</strong> adalah Web Tuner FM analog klasik yang diperluas hingga <strong>64.0 – 124.0 MHz</strong> (FM1, FM2, FM3) untuk menampung hingga <strong>90+ stasiun FM Indonesia</strong> dengan jarak kanal rapat 0.2 MHz.</p>
+        <p><strong>fatur62 classic FM</strong> adalah Web Tuner FM analog klasik yang diperluas hingga <strong>64.0 – 124.0 MHz</strong> (FM1, FM2, FM3) untuk menampung hingga <strong>90+ stasiun FM Indonesia</strong> dengan jarak kanal rapat 0.2 MHz.</p>
         <ul style="padding-left:18px; display:flex; flex-direction:column; gap:5px;">
           <li><strong>Magnetic Auto-Snap (&plusmn;0.18 MHz):</strong> Saat kenop TUNING atau kaca dial dilepas di dekat titik hijau, jarum otomatis mengunci tepat ke frekuensi stasiun (ditandai badge <em>SNAP LOCK</em>).</li>
           <li><strong>⚡ Turbo Pre-Warm (3-Deck Pool):</strong> Menyiapkan koneksi 1 stasiun tetangga kiri &amp; 1 kanan secara senyap di latar belakang. Saat berpindah ke tetangga, suara langsung muncul nyaris tanpa jeda (<em>⚡ INSTAN</em>). Bisa dimatikan kapan saja untuk hemat kuota.</li>
           <li><strong>Kontrol Lengkap:</strong> Geser sakelar kiri ke <strong>RADIO</strong> untuk menyalakan FM (atau <strong>BT / AUX</strong> untuk mode siaga), tekan <strong>MODE</strong> untuk Squelch (bisukan kresek-kresek), dan klik <strong>📡 Scan Live</strong> untuk memperbarui daftar siaran Indonesia.</li>
+          <li><strong>Gambar Preview WhatsApp (<code>og-radio.png</code>):</strong> Buka menu <strong>📲 Bagikan WA</strong>, unduh file <code>og-radio.png</code>, lalu unggah ke folder hosting yang sama dengan <code>index.html</code> dan ubah <code>DOMAIN-KAMU.com</code> pada tag <code>og:image</code> agar tautan WA otomatis menampilkan gambar radio di paling atas.</li>
         </ul>
         <div class="license-box">
-          <div style="color:#fcd34d; font-weight:700; margin-bottom:4px;">MIT License</div>
+          <div style="color:#fcd34d; font-weight:700; margin-bottom:4px;">MIT License &mdash; fatur62 classic FM</div>
           <div>Copyright (c) 2026 fatur62</div>
           <p style="margin-top:6px;">
             Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
@@ -1639,6 +1701,37 @@
       </div>
       <div class="modal-footer">
         <button id="btnOkReadme" type="button" class="btn-primary">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Bagikan WhatsApp (Dengan Gambar Radio di Paling Atas) -->
+  <div id="shareWaModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">📲 Bagikan fatur62 classic FM ke WA</h2>
+        <button id="btnCloseShareWa" type="button" class="modal-close">&times;</button>
+      </div>
+
+      <p style="font-size:11.5px; color:#a8a29e; margin-bottom:10px;">
+        Pratinjau pesan WhatsApp (gambar radio persis di bagian paling atas):
+      </p>
+
+      <div class="wa-preview-bubble">
+        <img id="waPreviewImg" class="wa-preview-img" alt="Pratinjau Radio fatur62 classic FM" />
+        <div id="waPreviewText" class="wa-preview-caption"></div>
+      </div>
+
+      <div class="wa-actions-stack">
+        <button id="btnShareWaNative" type="button" class="util-btn wa wa-btn-full">
+          📲 Bagikan ke WA (Gambar di Atas + Teks)
+        </button>
+        <button id="btnShareWaLink" type="button" class="btn-primary wa-btn-full">
+          💬 Buka WA Link (Teks + URL)
+        </button>
+        <button id="btnDownloadOg" type="button" class="btn-secondary wa-btn-full">
+          🖼️ Unduh og-radio.png (Untuk Hosting)
+        </button>
       </div>
     </div>
   </div>
@@ -1875,14 +1968,14 @@
       const btnCloseReadme = document.getElementById('btnCloseReadme');
       const btnOkReadme = document.getElementById('btnOkReadme');
 
-      // =======================================================
-      // 5. UTILITAS
-      // =======================================================
-      let toastTimer = null;
-      function showToast(msg) {
-        toastBox.textContent = msg;
-        toastBox.classList.add('show');
-        clearTimeout(toastTimer);
+      const shareWaModal = document.getElementById('shareWaModal');
+      const btnCloseShareWa = document.getElementById('btnCloseShareWa');
+      const waPreviewImg = document.getElementById('waPreviewImg');
+      const waPreviewText = document.getElementById('waPreviewText');
+      const btnShareWaNative = document.getElementById('btnShareWaNative');
+      const btnShareWaLink = document.getElementById('btnShareWaLink');
+      const btnDownloadOg = document.getElementById('btnDownloadOg');
+      let lastShareCanvas = null;
         toastTimer = setTimeout(() => toastBox.classList.remove('show'), 3200);
       }
 
@@ -2887,11 +2980,408 @@
       btnOkReadme.addEventListener('click', () => closeModal(readmeModal));
       readmeModal.addEventListener('click', (e) => { if (e.target === readmeModal) closeModal(readmeModal); });
 
-      btnShareWa.addEventListener('click', () => {
-        const st = activeStation ? activeStation.name : 'Classic 62 Ultra-Wideband FM';
+      // =======================================================
+      // 12B. GENERATOR GAMBAR RADIO 1200x630 & BAGIKAN WHATSAPP
+      // =======================================================
+      function roundRectPath(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      function renderRadioShareCanvas() {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1200;
+        canvas.height = 630;
+        const ctx = canvas.getContext('2d');
+
+        // 1. Latar meja studio kayu gelap hangat
+        const bgGrad = ctx.createRadialGradient(600, 220, 60, 600, 315, 720);
+        bgGrad.addColorStop(0, '#342921');
+        bgGrad.addColorStop(0.55, '#191512');
+        bgGrad.addColorStop(1, '#090807');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, 1200, 630);
+
+        // Permukaan meja bawah
+        const tableGrad = ctx.createLinearGradient(0, 520, 0, 630);
+        tableGrad.addColorStop(0, '#2a1d14');
+        tableGrad.addColorStop(1, '#120b07');
+        ctx.fillStyle = tableGrad;
+        ctx.fillRect(0, 535, 1200, 95);
+
+        // 2. Kaki karet hitam
+        ctx.fillStyle = '#09090b';
+        roundRectPath(ctx, 210, 528, 68, 22, 10);
+        ctx.fill();
+        roundRectPath(ctx, 922, 528, 68, 22, 10);
+        ctx.fill();
+
+        // Bayangan kabinet
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.75)';
+        ctx.shadowBlur = 42;
+        ctx.shadowOffsetY = 20;
+
+        // 3. Kabinet kayu vintage
+        const cabX = 140, cabY = 58, cabW = 920, cabH = 478;
+        const woodGrad = ctx.createLinearGradient(cabX, cabY, cabX + cabW, cabY + cabH);
+        woodGrad.addColorStop(0, '#a66438');
+        woodGrad.addColorStop(0.45, '#7a421e');
+        woodGrad.addColorStop(1, '#512810');
+        ctx.fillStyle = woodGrad;
+        roundRectPath(ctx, cabX, cabY, cabW, cabH, 30);
+        ctx.fill();
+        ctx.restore();
+
+        // Serat kayu halus
+        ctx.save();
+        roundRectPath(ctx, cabX, cabY, cabW, cabH, 30);
+        ctx.clip();
+        ctx.strokeStyle = 'rgba(35, 16, 5, 0.22)';
+        ctx.lineWidth = 3;
+        for (let y = cabY + 8; y < cabY + cabH; y += 16) {
+          ctx.beginPath();
+          ctx.moveTo(cabX, y);
+          ctx.lineTo(cabX + cabW, y);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        ctx.strokeStyle = '#3f1f0c';
+        ctx.lineWidth = 3;
+        roundRectPath(ctx, cabX, cabY, cabW, cabH, 30);
+        ctx.stroke();
+
+        // 4. Bingkai dalam krem (ivory bezel)
+        const bezX = 166, bezY = 82, bezW = 868, bezH = 430;
+        const bezGrad = ctx.createLinearGradient(0, bezY, 0, bezY + bezH);
+        bezGrad.addColorStop(0, '#f2ede2');
+        bezGrad.addColorStop(0.5, '#e5dfcd');
+        bezGrad.addColorStop(1, '#ccc3ac');
+        ctx.fillStyle = bezGrad;
+        roundRectPath(ctx, bezX, bezY, bezW, bezH, 14);
+        ctx.fill();
+
+        // Area isi dalam bezel
+        const inX = 180, inY = 96, inW = 840, inH = 402;
+        ctx.save();
+        roundRectPath(ctx, inX, inY, inW, inH, 8);
+        ctx.clip();
+
+        // 5. Gril speaker atas (17 bilah + 5 tulang + 2 bayangan cone speaker)
+        const grH = 224;
+        const grBg = ctx.createLinearGradient(0, inY, 0, inY + grH);
+        grBg.addColorStop(0, '#4b4944');
+        grBg.addColorStop(0.5, '#2c2b28');
+        grBg.addColorStop(1, '#3a3833');
+        ctx.fillStyle = grBg;
+        ctx.fillRect(inX, inY, inW, grH);
+
+        // Dua bayangan speaker
+        [inX + 190, inX + inW - 190].forEach((cx) => {
+          const spGrad = ctx.createRadialGradient(cx, inY + grH / 2, 12, cx, inY + grH / 2, 92);
+          spGrad.addColorStop(0, 'rgba(10,10,12,0.92)');
+          spGrad.addColorStop(0.55, 'rgba(28,26,24,0.82)');
+          spGrad.addColorStop(1, 'rgba(28,26,24,0)');
+          ctx.fillStyle = spGrad;
+          ctx.beginPath();
+          ctx.arc(cx, inY + grH / 2, 92, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // 5 tulang vertikal
+        for (let i = 1; i <= 5; i++) {
+          const rx = inX + (inW / 6) * i - 4;
+          ctx.fillStyle = '#9e998b';
+          ctx.fillRect(rx, inY, 8, grH);
+        }
+
+        // 17 bilah horizontal
+        const slatGap = grH / 17;
+        for (let i = 0; i < 17; i++) {
+          const sy = inY + i * slatGap + 2;
+          const slGrad = ctx.createLinearGradient(0, sy, 0, sy + 7);
+          slGrad.addColorStop(0, '#ece8dc');
+          slGrad.addColorStop(0.6, '#c8c2b2');
+          slGrad.addColorStop(1, '#858072');
+          ctx.fillStyle = slGrad;
+          ctx.fillRect(inX, sy, inW, 7);
+        }
+
+        // Emblem krom "fatur62 classic FM" di tengah gril
+        const emW = 280, emH = 48;
+        const emX = inX + (inW - emW) / 2, emY = inY + 26;
+        const emGrad = ctx.createLinearGradient(0, emY, 0, emY + emH);
+        emGrad.addColorStop(0, '#f8fafc');
+        emGrad.addColorStop(0.48, '#d5dce3');
+        emGrad.addColorStop(0.52, '#aeb7c2');
+        emGrad.addColorStop(1, '#e2e8f0');
+        ctx.fillStyle = emGrad;
+        roundRectPath(ctx, emX, emY, emW, emH, 6);
+        ctx.fill();
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        ctx.fillStyle = '#1e293b';
+        ctx.font = '700 18px Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('fatur62 classic FM', emX + emW / 2, emY + 24);
+        ctx.fillStyle = '#475569';
+        ctx.font = '700 11px monospace';
+        ctx.fillText('64.0 – 124.0 MHz', emX + emW / 2, emY + 40);
+
+        // Garis pembatas krom
+        const divY = inY + grH;
+        const divGrad = ctx.createLinearGradient(0, divY, 0, divY + 8);
+        divGrad.addColorStop(0, '#f8fafc');
+        divGrad.addColorStop(0.5, '#cbd5e1');
+        divGrad.addColorStop(1, '#64748b');
+        ctx.fillStyle = divGrad;
+        ctx.fillRect(inX, divY, inW, 8);
+
+        // 6. Panel kontrol hitam & garis emas
+        const panY = divY + 8;
+        const panH = inH - grH - 8;
+        ctx.fillStyle = '#111317';
+        ctx.fillRect(inX, panY, inW, panH);
+
+        // Garis emas atas & bawah
+        ctx.fillStyle = '#d4b375';
+        ctx.fillRect(inX + 18, panY + 12, inW - 36, 1.5);
+        ctx.fillRect(inX + 18, panY + panH - 12, inW - 36, 1.5);
+
+        // Helper gambar kenop perak bergerigi
+        function drawKnob(cx, cy, r, label, angleDeg) {
+          ctx.fillStyle = '#fef3c7';
+          ctx.font = '700 12px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(label, cx, cy - r - 10);
+
+          ctx.save();
+          ctx.shadowColor = 'rgba(0,0,0,0.8)';
+          ctx.shadowBlur = 12;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.fillStyle = '#94a3b8';
+          ctx.fill();
+          ctx.restore();
+
+          const faceGrad = ctx.createRadialGradient(cx - 10, cy - 10, 4, cx, cy, r - 4);
+          faceGrad.addColorStop(0, '#ffffff');
+          faceGrad.addColorStop(0.6, '#cbd5e1');
+          faceGrad.addColorStop(1, '#64748b');
+          ctx.beginPath();
+          ctx.arc(cx, cy, r - 5, 0, Math.PI * 2);
+          ctx.fillStyle = faceGrad;
+          ctx.fill();
+
+          const rad = (angleDeg - 90) * (Math.PI / 180);
+          const dx = cx + Math.cos(rad) * (r - 16);
+          const dy = cy + Math.sin(rad) * (r - 16);
+          ctx.beginPath();
+          ctx.arc(dx, dy, 3.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#1e293b';
+          ctx.fill();
+        }
+
+        drawKnob(inX + 78, panY + 86, 40, 'VOLUME', -135 + volume * 270);
+        drawKnob(inX + inW - 78, panY + 86, 40, 'TUNING', tuningKnobAngle);
+
+        // LED indikator di bawah VOLUME
+        ctx.fillStyle = '#a8a29e';
+        ctx.font = '700 10px sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('LED', inX + 74, panY + 144);
+        ctx.beginPath();
+        ctx.arc(inX + 86, panY + 140, 5, 0, Math.PI * 2);
+        ctx.fillStyle = '#ef4444';
+        ctx.shadowColor = '#ef4444';
+        ctx.shadowBlur = 10;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        // 7. Jendela Dial 3-Band FM (menyala amber hangat)
+        const dX = inX + 154, dY = panY + 22, dW = inW - 308, dH = 82;
+        const dGrad = ctx.createRadialGradient(dX + dW / 2, dY + 25, 20, dX + dW / 2, dY + dH / 2, dW * 0.65);
+        dGrad.addColorStop(0, '#3a2a14');
+        dGrad.addColorStop(0.6, '#1f170d');
+        dGrad.addColorStop(1, '#0e0c0a');
+        ctx.fillStyle = dGrad;
+        roundRectPath(ctx, dX, dY, dW, dH, 6);
+        ctx.fill();
+        ctx.strokeStyle = '#574c3a';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        const rows = [
+          { id: 'FM1', nums: ['64', '68', '72', '76', '80', '84'] },
+          { id: 'FM2', nums: ['84', '88', '92', '96', '100', '104'] },
+          { id: 'FM3', nums: ['104', '108', '112', '116', '120', '124'] }
+        ];
+        const trackL = dX + 54, trackR = dX + dW - 48;
+
+        rows.forEach((r, idx) => {
+          const ry = dY + 21 + idx * 24;
+          const isAct = r.id === activeBand;
+          if (isAct) {
+            ctx.fillStyle = 'rgba(245, 158, 11, 0.18)';
+            ctx.fillRect(dX + 4, ry - 13, dW - 8, 19);
+          }
+          ctx.fillStyle = isAct ? '#fef3c7' : 'rgba(253, 230, 138, 0.48)';
+          ctx.font = '700 12px monospace';
+          ctx.textAlign = 'left';
+          ctx.fillText(r.id, dX + 10, ry);
+          ctx.textAlign = 'right';
+          ctx.fillText('MHz', dX + dW - 10, ry);
+
+          ctx.textAlign = 'center';
+          r.nums.forEach((n, ni) => {
+            const nx = trackL + (ni / (r.nums.length - 1)) * (trackR - trackL);
+            ctx.fillText(n, nx, ry);
+          });
+        });
+
+        // Titik hijau stasiun di dial
+        const bandSts = getStationsInBand(activeBand);
+        bandSts.forEach((st) => {
+          const pct = freqToPct(activeBand, st.freq) / 100;
+          const sx = trackL + pct * (trackR - trackL);
+          ctx.beginPath();
+          ctx.arc(sx, dY + dH - 7, 3, 0, Math.PI * 2);
+          ctx.fillStyle = '#4ade80';
+          ctx.fill();
+        });
+
+        // Jarum merah-oranye pada posisi frekuensi aktif saat ini
+        const curPct = freqToPct(activeBand, bandFreqs[activeBand]) / 100;
+        const needleX = trackL + curPct * (trackR - trackL);
+        ctx.save();
+        ctx.strokeStyle = '#ff4500';
+        ctx.shadowColor = '#ff5722';
+        ctx.shadowBlur = 10;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(needleX, dY + 5);
+        ctx.lineTo(needleX, dY + dH - 5);
+        ctx.stroke();
+        ctx.restore();
+
+        // 8. Baris sakelar & 4 tombol tekan di bawah dial
+        const ctrlY = dY + dH + 18;
+        // Sakelar kiri (OFF BT RADIO AUX)
+        ctx.fillStyle = '#18181b';
+        ctx.fillRect(dX, ctrlY, 150, 26);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillRect(dX + 76, ctrlY + 2, 34, 22);
+
+        // 4 tombol tekan tengah
+        for (let i = 0; i < 4; i++) {
+          const bx = dX + 170 + i * 48;
+          ctx.fillStyle = '#1f2329';
+          roundRectPath(ctx, bx, ctrlY, 40, 26, 4);
+          ctx.fill();
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+
+        // Sakelar kanan (FM1 FM2 FM3)
+        ctx.fillStyle = '#18181b';
+        ctx.fillRect(dX + dW - 130, ctrlY, 130, 26);
+        const bIdx = ['FM1', 'FM2', 'FM3'].indexOf(activeBand);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillRect(dX + dW - 128 + bIdx * 42, ctrlY + 2, 40, 22);
+
+        ctx.restore(); // tutup clip inX
+
+        // Badge frekuensi kecil di sudut bawah gambar
+        ctx.fillStyle = 'rgba(15, 13, 11, 0.82)';
+        roundRectPath(ctx, 430, 560, 340, 40, 20);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.6)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = '#fde68a';
+        ctx.font = '700 15px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`fatur62 classic FM • ${bandFreqs[activeBand].toFixed(1)} MHz (${BANDS[activeBand].label})`, 600, 585);
+
+        return canvas;
+      }
+
+      function buildShareCaption() {
+        const st = activeStation ? activeStation.name : 'Radio FM Indonesia';
         const fTxt = `${bandFreqs[activeBand].toFixed(1)} MHz (${BANDS[activeBand].label})`;
-        const text = `Lagi dengerin *${st}* di ${fTxt} pakai *Classic 62 • Ultra-Wideband FM*! Cobain di sini: ${window.location.href}`;
+        return `📻 Dengarkan *fatur62 classic FM* — Radio FM Analog Klasik Ultra-Wideband!\n🎵 Sedang memutar: *${st}* (${fTxt})\n🔗 Cobain langsung di sini: ${window.location.href}`;
+      }
+
+      function downloadCanvasPng(canvas, filename) {
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+
+      btnShareWa.addEventListener('click', () => {
+        playClick(700);
+        lastShareCanvas = renderRadioShareCanvas();
+        waPreviewImg.src = lastShareCanvas.toDataURL('image/png');
+        waPreviewText.textContent = buildShareCaption();
+        openModal(shareWaModal);
+      });
+
+      btnCloseShareWa.addEventListener('click', () => closeModal(shareWaModal));
+      shareWaModal.addEventListener('click', (e) => { if (e.target === shareWaModal) closeModal(shareWaModal); });
+
+      btnShareWaNative.addEventListener('click', () => {
+        if (!lastShareCanvas) lastShareCanvas = renderRadioShareCanvas();
+        const caption = buildShareCaption();
+
+        lastShareCanvas.toBlob(async (blob) => {
+          if (!blob) return;
+          const file = new File([blob], 'fatur62-classic-fm.png', { type: 'image/png' });
+
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({
+                files: [file],
+                title: 'fatur62 classic FM',
+                text: caption
+              });
+              closeModal(shareWaModal);
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
+          }
+
+          // Fallback desktop / browser yang belum mendukung Web Share File
+          downloadCanvasPng(lastShareCanvas, 'fatur62-classic-fm.png');
+          showToast('Browser ini belum mendukung kirim gambar langsung. Gambar telah diunduh — silakan lampirkan di WA atau klik Buka WA Link.');
+        }, 'image/png');
+      });
+
+      btnShareWaLink.addEventListener('click', () => {
+        const text = buildShareCaption();
         window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
+      });
+
+      btnDownloadOg.addEventListener('click', () => {
+        if (!lastShareCanvas) lastShareCanvas = renderRadioShareCanvas();
+        downloadCanvasPng(lastShareCanvas, 'og-radio.png');
+        showToast('og-radio.png (1200×630) diunduh! Upload di sebelah index.html pada hosting kamu.');
       });
 
       // =======================================================
@@ -2910,3 +3400,4 @@
   </script>
 </body>
 </html>
+```
