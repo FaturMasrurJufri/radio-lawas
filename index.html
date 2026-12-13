@@ -1,0 +1,3395 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>fatur62 classic FM</title>
+
+  <!-- =========================================================
+       META TAG OPEN GRAPH & TWITTER CARD (PREVIEW GAMBAR WA)
+       Tips GitHub Pages:
+       1. Siapkan 1 file gambar radio (misal: cover.jpg, ukuran 1200x630 px, < 200 KB).
+       2. Upload cover.jpg ke folder yang sama dengan index.html di GitHub.
+       3. Ganti URL di bawah (og:image & twitter:image) dengan alamat lengkap GitHub Pages kamu.
+       ========================================================= -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="fatur62 classic FM — Radio Tuner Analog Klasik" />
+  <meta property="og:description" content="Dengarkan ratusan stasiun radio FM se-Indonesia dengan sensasi tuner analog klasik Ultra-Wideband 64.0–124.0 MHz, fitur Pindah Kota, dan efek kresek-kresek FM." />
+  <meta property="og:image" content="https://USERNAME.github.io/NAMA-REPO/cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="fatur62 classic FM — Radio Tuner Analog Klasik" />
+  <meta name="twitter:description" content="Dengarkan ratusan stasiun radio FM se-Indonesia dengan sensasi tuner analog klasik 1960-an." />
+  <meta name="twitter:image" content="https://USERNAME.github.io/NAMA-REPO/cover.jpg" />
+
+  <!-- Google Fonts dengan fallback sistem -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       0. RESET & VARIABEL DASAR
+       ========================================================= */
+    :root {
+      --amber: #f59e0b;
+      --amber-light: #fde68a;
+      --emerald: #22c55e;
+      --text-main: #f3f4f6;
+      --text-muted: #a8a29e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      /* Latar studio gelap elegan: gradasi charcoal gelap & hijau botol halus */
+      background:
+        radial-gradient(circle at 50% 0%, rgba(20, 62, 46, 0.42) 0%, rgba(16, 22, 19, 0.85) 48%, #0a0c0b 100%),
+        linear-gradient(180deg, #141a17 0%, #0b0d0c 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 12px 10px 36px;
+      overflow-x: hidden;
+      line-height: 1.4;
+    }
+
+    @media (min-width: 640px) {
+      body { padding: 22px 18px 44px; }
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* =========================================================
+       1. TOP UTILITY BAR
+       ========================================================= */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 2px;
+    }
+
+    .dev-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(20, 24, 22, 0.92);
+      border: 1px solid #3b4640;
+      font-size: 12px;
+      font-weight: 600;
+      color: #e7e5e4;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      animation: pulseLed 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulseLed {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .util-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid #47524c;
+      background: #1e2421;
+      color: #f5f5f4;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .util-btn:hover { background: #2d3732; }
+    .util-btn:active { transform: scale(0.97); }
+    .util-btn.wa {
+      background: #047857;
+      border-color: rgba(16, 185, 129, 0.65);
+      color: #ffffff;
+    }
+    .util-btn.wa:hover { background: #059669; }
+
+    /* =========================================================
+       2. KABINET KAYU VINTAGE (1960-AN) & KAKI KARET
+       ========================================================= */
+    .radio-stage {
+      position: relative;
+      padding-bottom: 14px;
+    }
+
+    .rubber-foot {
+      position: absolute;
+      bottom: 2px;
+      width: 46px;
+      height: 13px;
+      background: linear-gradient(180deg, #27272a 0%, #09090b 100%);
+      border-radius: 0 0 9px 9px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.85);
+      z-index: 1;
+    }
+    .rubber-foot.left { left: 36px; }
+    .rubber-foot.right { right: 36px; }
+
+    .wood-cabinet {
+      position: relative;
+      z-index: 2;
+      border-radius: 20px;
+      padding: 11px 12px 12px;
+      background-color: #7c4724;
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 224, 185, 0.05) 0px,
+          rgba(255, 224, 185, 0.05) 2px,
+          transparent 2px,
+          transparent 11px
+        ),
+        repeating-linear-gradient(
+          180deg,
+          rgba(35, 16, 5, 0.22) 0px,
+          rgba(110, 56, 22, 0.1) 5px,
+          rgba(160, 95, 48, 0.16) 11px,
+          rgba(42, 18, 6, 0.25) 19px
+        ),
+        linear-gradient(155deg, #a66236 0%, #7a421e 45%, #51270e 100%);
+      box-shadow:
+        0 26px 55px rgba(0, 0, 0, 0.78),
+        0 8px 18px rgba(0, 0, 0, 0.55),
+        inset 0 2px 3px rgba(255, 226, 188, 0.45),
+        inset 0 -3px 6px rgba(24, 10, 2, 0.78);
+      border: 1px solid #3f1f0c;
+    }
+
+    @media (min-width: 640px) {
+      .wood-cabinet {
+        padding: 18px 20px 19px;
+        border-radius: 26px;
+      }
+    }
+
+    /* Bingkai dalam warna krem (#e8dec8) */
+    .cream-bezel {
+      background: linear-gradient(180deg, #f3ede0 0%, #e8dec8 52%, #cdc2a8 100%);
+      border-radius: 10px;
+      padding: 7px;
+      box-shadow:
+        inset 0 3px 6px rgba(72, 56, 36, 0.35),
+        inset 0 -2px 4px rgba(255, 255, 255, 0.65),
+        0 1px 0 rgba(255, 232, 200, 0.35);
+      border: 1px solid #9f947e;
+    }
+
+    @media (min-width: 640px) {
+      .cream-bezel {
+        padding: 11px;
+        border-radius: 12px;
+      }
+    }
+
+    .bezel-inner {
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid #8a8270;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
+      background: #141517;
+    }
+
+    /* =========================================================
+       3. GRIL SPEAKER (17 BILAH + 5 TULANG + 2 CONE) & EMBLEM
+       ========================================================= */
+    .speaker-grille-wrap {
+      position: relative;
+      height: 152px;
+      background: linear-gradient(180deg, #4b4944 0%, #2c2b28 50%, #3a3833 100%);
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .speaker-grille-wrap { height: 210px; }
+    }
+
+    .speaker-cone {
+      position: absolute;
+      top: 50%;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      transform: translateY(-50%) scale(1);
+      background: radial-gradient(
+        circle,
+        rgba(10, 10, 12, 0.94) 0%,
+        rgba(22, 22, 24, 0.88) 38%,
+        rgba(44, 42, 38, 0.72) 64%,
+        transparent 74%
+      );
+      transition: transform 0.08s ease-out;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .speaker-cone.left { left: 10%; }
+    .speaker-cone.right { right: 10%; }
+
+    @media (min-width: 640px) {
+      .speaker-cone { width: 164px; height: 164px; }
+    }
+
+    .grille-ribs {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: space-evenly;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .grille-rib {
+      width: 6px;
+      height: 100%;
+      background: linear-gradient(90deg, #7d796e 0%, #c1bba9 50%, #6d695f 100%);
+      box-shadow: 0 0 4px rgba(0, 0, 0, 0.55);
+    }
+
+    .grille-slats {
+      position: relative;
+      z-index: 3;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 4px 0;
+    }
+
+    .grille-slat {
+      width: 100%;
+      height: 4.5px;
+      background: linear-gradient(180deg, #ece8dc 0%, #cbc6b7 55%, #8d887a 100%);
+      box-shadow: 0 2px 2px rgba(0, 0, 0, 0.55);
+    }
+
+    @media (min-width: 640px) {
+      .grille-slat { height: 6px; }
+    }
+
+    /* Emblem krom brushed silver 1 baris responsif */
+    .chrome-emblem {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      padding: 5px 14px;
+      border-radius: 4px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      max-width: 88%;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.16) 0px,
+          rgba(255, 255, 255, 0.16) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        linear-gradient(180deg, #f8fafc 0%, #d5dce3 48%, #aeb7c2 52%, #e2e8f0 100%);
+      border: 2px solid #94a3b8;
+      box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.65),
+        inset 0 1px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 2px rgba(51, 65, 85, 0.55);
+    }
+
+    @media (min-width: 640px) {
+      .chrome-emblem {
+        top: 22px;
+        padding: 6px 20px;
+      }
+    }
+
+    .emblem-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(9.5px, 2.7vw, 15px);
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: #1e293b;
+      line-height: 1.15;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+      white-space: nowrap;
+    }
+
+    .emblem-sub {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 7.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #475569;
+      margin-top: 1px;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 640px) {
+      .emblem-sub { font-size: 8.5px; }
+    }
+
+    .chrome-divider {
+      height: 7px;
+      background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 45%, #64748b 100%);
+      border-top: 1px solid #ffffff;
+      border-bottom: 1px solid #09090b;
+    }
+
+    /* =========================================================
+       4. PANEL KONTROL HITAM & GARIS EMAS
+       ========================================================= */
+    .control-deck {
+      position: relative;
+      background: linear-gradient(180deg, #17191d 0%, #0e0f12 55%, #121418 100%);
+      padding: 10px 6px 12px;
+      color: #f3f4f6;
+      user-select: none;
+    }
+
+    @media (min-width: 640px) {
+      .control-deck { padding: 12px 16px 14px; }
+    }
+
+    .gold-rule {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(200, 168, 107, 0.2) 0%, #c8a86b 20%, #e5cb94 50%, #c8a86b 80%, rgba(200, 168, 107, 0.2) 100%);
+      opacity: 0.85;
+    }
+
+    .deck-grid {
+      display: grid;
+      grid-template-columns: 68px 1fr 68px;
+      gap: 6px;
+      align-items: center;
+      margin: 8px 0;
+    }
+
+    @media (min-width: 640px) {
+      .deck-grid {
+        grid-template-columns: 112px 1fr 112px;
+        gap: 14px;
+      }
+    }
+
+    .knob-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .knob-label {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #fef3c7;
+    }
+
+    @media (min-width: 640px) {
+      .knob-label { font-size: 10px; }
+    }
+
+    .knob-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .knob-mark {
+      position: absolute;
+      bottom: -2px;
+      font-size: 6.5px;
+      font-weight: 700;
+      color: rgba(253, 230, 138, 0.8);
+    }
+    .knob-mark.min { left: -10px; }
+    .knob-mark.max { right: -12px; }
+
+    @media (min-width: 640px) {
+      .knob-mark { font-size: 8px; bottom: 0; }
+      .knob-mark.min { left: -20px; }
+      .knob-mark.max { right: -22px; }
+    }
+
+    .knurled-knob {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      padding: 4px;
+      background: repeating-conic-gradient(from 0deg, #e2e8f0 0deg 3.5deg, #475569 3.5deg 7deg);
+      box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.85),
+        0 0 0 2px #1e293b,
+        inset 0 1px 2px rgba(255, 255, 255, 0.9);
+      cursor: grab;
+      touch-action: none;
+    }
+    .knurled-knob:active { cursor: grabbing; }
+
+    @media (min-width: 640px) {
+      .knurled-knob {
+        width: 78px;
+        height: 78px;
+        padding: 5px;
+      }
+    }
+
+    .knurled-face {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: conic-gradient(from 25deg, #f8fafc, #cbd5e1, #94a3b8, #f1f5f9, #64748b, #e2e8f0, #f8fafc);
+      box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.95),
+        inset 0 -3px 5px rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .knurled-cap {
+      position: relative;
+      width: 74%;
+      height: 74%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #dbe2ea 55%, #94a3b8 100%);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.9), 0 1px 3px rgba(0, 0, 0, 0.45);
+    }
+
+    .knurled-dot {
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      border: 1px solid #f8fafc;
+    }
+
+    .led-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #a8a29e;
+    }
+
+    /* Lampu LED merah daya */
+    .power-led {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #27272a;
+      border: 1px solid #52525b;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.9);
+      transition: all 0.25s ease;
+    }
+    .radio-on .power-led {
+      background: #ef4444;
+      border-color: #fecaca;
+      box-shadow: 0 0 10px #ef4444, 0 0 4px #fca5a5;
+    }
+
+    /* =========================================================
+       JENDELA DIAL ULTRA-WIDEBAND FM (64 - 124 MHz)
+       ========================================================= */
+    .center-col {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .dial-window {
+      position: relative;
+      border-radius: 4px;
+      padding: 6px 5px;
+      background: linear-gradient(180deg, #0b0c0e 0%, #14161a 55%, #0a0b0d 100%);
+      border: 1px solid #3f3b32;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.95);
+      cursor: ew-resize;
+      touch-action: none;
+      overflow: hidden;
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .radio-on .dial-window {
+      background:
+        radial-gradient(ellipse at 50% 25%, rgba(255, 196, 92, 0.26) 0%, rgba(180, 105, 22, 0.1) 60%, rgba(12, 11, 10, 0.96) 100%),
+        linear-gradient(180deg, #1b1610 0%, #241c11 55%, #120f0b 100%);
+      box-shadow:
+        inset 0 0 22px rgba(245, 158, 11, 0.32),
+        inset 0 2px 6px rgba(0, 0, 0, 0.85);
+    }
+
+    .dial-window::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(170deg, rgba(255, 255, 255, 0.08) 0%, transparent 40%);
+      pointer-events: none;
+      z-index: 12;
+    }
+
+    .band-row {
+      display: grid;
+      grid-template-columns: 22px 1fr 20px;
+      align-items: center;
+      gap: 3px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 7.5px;
+      line-height: 1.5;
+      color: rgba(203, 213, 225, 0.3);
+      border-radius: 2px;
+      padding: 0 2px;
+      transition: all 0.2s ease;
+    }
+
+    @media (min-width: 640px) {
+      .band-row {
+        grid-template-columns: 34px 1fr 28px;
+        font-size: 10.5px;
+        line-height: 1.55;
+      }
+    }
+
+    .radio-on .band-row { color: rgba(253, 230, 138, 0.42); }
+    .radio-on .band-row.band-active {
+      color: #fef3c7;
+      background: rgba(245, 158, 11, 0.16);
+      text-shadow: 0 0 8px rgba(251, 191, 36, 0.92);
+    }
+
+    .band-scale-track {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(200, 168, 107, 0.3);
+      padding-bottom: 1px;
+    }
+
+    .band-row:last-child .band-scale-track { border-bottom: none; }
+
+    .dial-needle-area {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 30px;
+      right: 28px;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    @media (min-width: 640px) {
+      .dial-needle-area {
+        left: 44px;
+        right: 38px;
+      }
+    }
+
+    .dial-needle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2.5px;
+      margin-left: -1.25px;
+      background: #991b1b;
+      transition: box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .radio-on .dial-needle {
+      background: linear-gradient(180deg, #ff5722 0%, #ff3b30 55%, #fed7aa 100%);
+      box-shadow: 0 0 8px #ff4500, 0 0 14px rgba(255, 87, 34, 0.85);
+    }
+
+    .dial-station-dot {
+      position: absolute;
+      bottom: 1px;
+      width: 4px;
+      height: 4px;
+      margin-left: -2px;
+      border-radius: 50%;
+      background: rgba(74, 222, 128, 0.22);
+      z-index: 6;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .radio-on .dial-station-dot {
+      background: #4ade80;
+      box-shadow: 0 0 4px #4ade80;
+    }
+
+    .radio-on .dial-station-dot.is-warmed {
+      background: #86efac;
+      transform: scale(1.5);
+      box-shadow: 0 0 7px #4ade80, 0 0 12px rgba(74, 222, 128, 0.9);
+      animation: warmPulse 1.4s infinite ease-in-out;
+    }
+
+    @keyframes warmPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    /* =========================================================
+       SAKELAR GESER (OFF | ON & FM1 | FM2 | FM3) + 4 TOMBOL TEKAN
+       ========================================================= */
+    .controls-row {
+      display: grid;
+      grid-template-columns: 2.6fr 5fr 3.4fr;
+      gap: 6px;
+      align-items: end;
+    }
+
+    @media (min-width: 640px) {
+      .controls-row { gap: 10px; }
+    }
+
+    .switch-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .switch-labels {
+      display: grid;
+      text-align: center;
+      font-size: 6.5px;
+      font-weight: 700;
+      color: rgba(253, 230, 138, 0.92);
+      letter-spacing: 0.02em;
+    }
+    .switch-labels.pos-2 { grid-template-columns: repeat(2, 1fr); }
+    .switch-labels.pos-3 { grid-template-columns: repeat(3, 1fr); }
+
+    @media (min-width: 640px) {
+      .switch-labels { font-size: 8.5px; }
+    }
+
+    .slide-switch-track {
+      position: relative;
+      height: 24px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #09090b 0%, #27272a 100%);
+      border: 1px solid #52525b;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.95);
+      display: grid;
+      overflow: hidden;
+    }
+    .slide-switch-track.pos-2 { grid-template-columns: repeat(2, 1fr); }
+    .slide-switch-track.pos-3 { grid-template-columns: repeat(3, 1fr); }
+
+    .slide-stop-btn {
+      position: relative;
+      z-index: 3;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      height: 100%;
+    }
+
+    .slide-chrome-thumb {
+      position: absolute;
+      top: 1px;
+      bottom: 1px;
+      left: 1px;
+      border-radius: 2px;
+      background: repeating-linear-gradient(90deg, #f8fafc 0px, #94a3b8 2px, #e2e8f0 3px, #475569 5px);
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.85), inset 0 1px 0 #ffffff;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .push-buttons-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3px;
+    }
+
+    .push-btn-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .push-btn-lbl {
+      font-size: 6px;
+      font-weight: 700;
+      color: #d6d3d1;
+    }
+
+    @media (min-width: 640px) {
+      .push-btn-lbl { font-size: 8px; }
+    }
+
+    .rect-push-btn {
+      width: 100%;
+      height: 24px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #272a30 0%, #14161a 100%);
+      border: 1.5px solid #cbd5e1;
+      color: #e2e8f0;
+      font-size: 9px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 0 #09090b, inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+      transition: all 0.1s ease;
+    }
+    .rect-push-btn:hover { background: linear-gradient(180deg, #333842 0%, #1d2026 100%); }
+    .rect-push-btn:active,
+    .rect-push-btn.is-active {
+      transform: translateY(1px);
+      border-color: #f59e0b;
+      color: #fde68a;
+      box-shadow: 0 1px 0 #09090b, inset 0 2px 4px rgba(0, 0, 0, 0.6);
+    }
+
+    .tune-hint {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 7px;
+      color: #a8a29e;
+      text-align: center;
+    }
+
+    /* =========================================================
+       5. LOWER CONTROL DOCK, LCD, METERS & PINDAH KOTA
+       ========================================================= */
+    .dock-panel {
+      background: rgba(18, 22, 20, 0.94);
+      border: 1px solid #323c36;
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .dock-panel { padding: 18px; }
+    }
+
+    .lcd-and-meters {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      background: #0b0e0c;
+      border: 1px solid #28312c;
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .lcd-and-meters {
+        grid-template-columns: 1.35fr 1fr;
+        align-items: center;
+      }
+    }
+
+    .lcd-screen {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .lcd-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .lcd-freq {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #fbbf24;
+      letter-spacing: 0.04em;
+      text-shadow: 0 0 10px rgba(251, 191, 36, 0.35);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .pill.band { background: rgba(120, 53, 15, 0.55); color: #fcd34d; border-color: rgba(217, 119, 6, 0.55); }
+    .pill.region { background: rgba(6, 78, 59, 0.55); color: #a7f3d0; border-color: rgba(16, 185, 129, 0.5); }
+    .pill.off { background: #292524; color: #a8a29e; border-color: #44403c; }
+    .pill.standby { background: rgba(120, 53, 15, 0.55); color: #fde68a; border-color: #b45309; }
+    .pill.tuning { background: rgba(120, 53, 15, 0.65); color: #fde68a; border-color: #b45309; }
+    .pill.buffering { background: rgba(12, 74, 110, 0.7); color: #7dd3fc; border-color: #0284c7; }
+    .pill.instant { background: rgba(6, 78, 59, 0.85); color: #6ee7b7; border-color: #10b981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.35); }
+    .pill.onair { background: rgba(6, 78, 59, 0.7); color: #86efac; border-color: #16a34a; }
+    .pill.offline { background: rgba(127, 29, 29, 0.7); color: #fca5a5; border-color: #dc2626; }
+    .pill.stereo { background: rgba(136, 19, 55, 0.75); color: #fda4af; border-color: #e11d48; }
+    .pill.snap { background: rgba(113, 63, 18, 0.8); color: #fef08a; border-color: #eab308; }
+    .pill.squelch { background: rgba(7, 89, 133, 0.75); color: #bae6fd; border-color: #38bdf8; }
+
+    .lcd-station {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fafaf9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lcd-meta {
+      font-size: 11.5px;
+      color: #a8a29e;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Dual Retro Analog Meters */
+    .meters-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .analog-meter {
+      position: relative;
+      height: 68px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #1b1712 0%, #0f0d0a 100%);
+      border: 1px solid #44403c;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.9);
+      overflow: hidden;
+      padding: 4px 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    .dock-lit .analog-meter {
+      background: radial-gradient(ellipse at 50% 85%, rgba(251, 191, 36, 0.25) 0%, rgba(180, 83, 9, 0.1) 60%, #14100b 100%);
+      box-shadow: inset 0 0 14px rgba(245, 158, 11, 0.28);
+    }
+
+    .meter-header {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 9px;
+      color: #d6d3d1;
+      z-index: 2;
+    }
+
+    .meter-svg {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 48px;
+      pointer-events: none;
+    }
+
+    .meter-needle {
+      transform-origin: 50px 48px;
+      transform: rotate(-48deg);
+      transition: transform 0.1s ease-out;
+    }
+
+    /* Panel Pindah Kota / Wilayah Indonesia */
+    .region-box {
+      background: rgba(11, 14, 12, 0.85);
+      border: 1px solid #2b3630;
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .region-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .region-sub {
+      font-size: 10.5px;
+      font-weight: 400;
+      color: #a8a29e;
+    }
+
+    .city-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .city-chip {
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid #3a4640;
+      background: #1a211d;
+      color: #d6d3d1;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .city-chip:hover { border-color: #f59e0b; color: #fef3c7; }
+    .city-chip.active {
+      background: #f59e0b;
+      border-color: #fbbf24;
+      color: #1c1917;
+    }
+
+    .region-custom-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .region-input {
+      flex: 1;
+      min-width: 170px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid #3f4a44;
+      background: #0d100e;
+      color: #f5f5f4;
+      font-size: 12px;
+      outline: none;
+    }
+    .region-input:focus { border-color: #f59e0b; }
+
+    /* Toolbar & Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border: none;
+      background: #f59e0b;
+      color: #1c1917;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn-primary:hover { background: #fbbf24; }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-primary:disabled { opacity: 0.6; cursor: wait; }
+
+    .btn-turbo {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid #10b981;
+      background: rgba(6, 78, 59, 0.65);
+      color: #a7f3d0;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-turbo.off {
+      border-color: #4b5550;
+      background: #1f2522;
+      color: #a8a29e;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid #4b5550;
+      background: #1f2522;
+      color: #e7e5e4;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-secondary:hover { background: #2e3833; }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .filter-tab {
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid #3c4640;
+      background: #1a211d;
+      color: #d6d3d1;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-tab.active {
+      background: #f59e0b;
+      border-color: #fbbf24;
+      color: #1c1917;
+    }
+
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .search-input {
+      width: 170px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid #3c4640;
+      background: #0b0e0c;
+      color: #f5f5f4;
+      font-size: 12px;
+      outline: none;
+    }
+    .search-input:focus { border-color: #f59e0b; }
+
+    /* Scrollable Station Directory */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    @media (min-width: 560px) {
+      .preset-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 760px) {
+      .preset-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .preset-grid::-webkit-scrollbar { width: 6px; }
+    .preset-grid::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.45); border-radius: 4px; }
+    .preset-grid::-webkit-scrollbar-thumb { background: #92400e; border-radius: 4px; }
+
+    .station-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: rgba(11, 14, 12, 0.88);
+      border: 1px solid #28312c;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .station-card:hover { border-color: rgba(217, 119, 6, 0.7); }
+    .station-card.is-current {
+      background: rgba(120, 53, 15, 0.42);
+      border-color: #f59e0b;
+    }
+
+    .station-card-btn {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .st-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: #f5f5f4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .st-meta {
+      font-size: 10px;
+      color: #a8a29e;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .st-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .warm-bolt {
+      font-size: 11px;
+      color: #4ade80;
+      text-shadow: 0 0 8px #22c55e;
+    }
+
+    .freq-chip {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #1f2522;
+      color: #fcd34d;
+      border: 1px solid #3c4640;
+    }
+
+    .del-btn {
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #4c0519;
+      color: #fda4af;
+      border: 1px solid #881337;
+      cursor: pointer;
+    }
+    .del-btn:hover { background: #881337; }
+
+    .dock-tip {
+      font-size: 11px;
+      color: #a8a29e;
+      text-align: center;
+    }
+
+    /* =========================================================
+       6. TOAST & MODALS
+       ========================================================= */
+    .toast-box {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(18, 22, 20, 0.96);
+      border: 1px solid rgba(245, 158, 11, 0.75);
+      color: #fde68a;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast-box.show { opacity: 1; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #171c19;
+      border: 1px solid #3c4640;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 18px;
+      color: #e7e5e4;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #353f39;
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fcd34d;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: #a8a29e;
+      font-size: 24px;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0 4px;
+    }
+    .modal-close:hover { color: #ffffff; }
+
+    .form-group { margin-bottom: 12px; }
+    .form-label { display: block; font-size: 11px; color: #a8a29e; margin-bottom: 4px; }
+    .form-input, .form-select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #3c4640;
+      background: #0b0e0c;
+      color: #f5f5f4;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .form-input:focus, .form-select:focus { border-color: #f59e0b; }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    /* Pratinjau plat krom di modal Nama Panggilan */
+    .emblem-preview-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 14px;
+      border-radius: 10px;
+      background: #0b0e0c;
+      border: 1px solid #2b3530;
+      margin-bottom: 12px;
+    }
+
+    .emblem-preview-plate {
+      padding: 6px 18px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #f8fafc 0%, #d5dce3 48%, #aeb7c2 52%, #e2e8f0 100%);
+      border: 2px solid #94a3b8;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+
+    .license-box {
+      background: #0b0e0c;
+      border: 1px solid #2b3530;
+      border-radius: 10px;
+      padding: 12px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      color: #a8a29e;
+      line-height: 1.5;
+      margin-top: 12px;
+    }
+
+    /* Radio Garden Auto-Converter & Live Test Styles */
+    .rg-detect-box {
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(6, 78, 59, 0.45);
+      border: 1px solid rgba(16, 185, 129, 0.65);
+      color: #a7f3d0;
+      font-size: 11.5px;
+      line-height: 1.45;
+    }
+    .rg-converted-url {
+      margin-top: 4px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10.5px;
+      color: #6ee7b7;
+      word-break: break-all;
+    }
+    .http-warn-box {
+      margin-top: 6px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(120, 53, 15, 0.45);
+      border: 1px solid rgba(245, 158, 11, 0.65);
+      color: #fde68a;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+    .test-stream-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .test-stream-status {
+      font-size: 11.5px;
+      color: #d6d3d1;
+      flex: 1;
+      min-width: 140px;
+    }
+    .test-stream-status.ok { color: #6ee7b7; }
+    .test-stream-status.err { color: #fca5a5; }
+    .test-stream-status.wait { color: #7dd3fc; }
+
+    .hidden { display: none !important; }
+    .spin { display: inline-block; animation: spinAnim 0.9s linear infinite; }
+    @keyframes spinAnim { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <main class="app-container">
+
+    <!-- =========================================================
+         1. TOP UTILITY BAR
+         ========================================================= -->
+    <header class="top-bar">
+      <!-- Badge permanen developer : fatur62 -->
+      <div class="dev-badge">
+        <span class="pulse-dot"></span>
+        <span>developer : fatur62</span>
+      </div>
+      <div class="top-actions">
+        <button id="btnNickname" type="button" class="util-btn">✏️ Nama Kamu</button>
+        <button id="btnReadme" type="button" class="util-btn">📖 Baca Saya</button>
+        <button id="btnShareWa" type="button" class="util-btn wa">📲 Bagikan WA</button>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         2. UNIT RADIO MEJA KAYU VINTAGE (1960-AN)
+         ========================================================= -->
+    <section id="radioUnit" class="radio-stage radio-on">
+      <div class="rubber-foot left"></div>
+      <div class="rubber-foot right"></div>
+
+      <div class="wood-cabinet">
+        <div class="cream-bezel">
+          <div class="bezel-inner">
+
+            <!-- GRIL SPEAKER ATAS (17 BILAH + 5 TULANG + 2 CONE + EMBLEM) -->
+            <div class="speaker-grille-wrap">
+              <div id="speakerLeft" class="speaker-cone left"></div>
+              <div id="speakerRight" class="speaker-cone right"></div>
+
+              <div class="grille-ribs">
+                <div class="grille-rib"></div>
+                <div class="grille-rib"></div>
+                <div class="grille-rib"></div>
+                <div class="grille-rib"></div>
+                <div class="grille-rib"></div>
+              </div>
+
+              <div id="grilleSlats" class="grille-slats"></div>
+
+              <div class="chrome-emblem">
+                <span id="emblemTitle" class="emblem-title">fatur62 classic FM</span>
+                <span class="emblem-sub">64.0 – 124.0 MHz</span>
+              </div>
+            </div>
+
+            <div class="chrome-divider"></div>
+
+            <!-- PANEL KONTROL HITAM & GARIS EMAS -->
+            <div class="control-deck">
+              <div class="gold-rule"></div>
+
+              <div class="deck-grid">
+
+                <!-- KOLOM KIRI: KENOP VOLUME & LED MERAH DAYA -->
+                <div class="knob-col">
+                  <span class="knob-label">VOLUME</span>
+                  <div class="knob-wrap">
+                    <span class="knob-mark min">MIN</span>
+                    <div id="volumeKnob" class="knurled-knob" title="Putar, geser, atau scroll untuk Volume">
+                      <div class="knurled-face">
+                        <div id="volumeCap" class="knurled-cap" style="transform: rotate(68deg);">
+                          <span class="knurled-dot"></span>
+                        </div>
+                      </div>
+                    </div>
+                    <span class="knob-mark max">MAX</span>
+                  </div>
+                  <div class="led-row">
+                    <span>PWR</span>
+                    <span id="powerLed" class="power-led"></span>
+                  </div>
+                </div>
+
+                <!-- KOLOM TENGAH: JENDELA DIAL 3 SUB-BAND FM + SAKELAR & TOMBOL -->
+                <div class="center-col">
+                  <div id="dialWindow" class="dial-window" title="Klik atau geser langsung pada kaca dial">
+                    <div class="dial-needle-area">
+                      <div id="dialStationDots"></div>
+                      <div id="dialNeedle" class="dial-needle" style="left: 35.5%;"></div>
+                    </div>
+
+                    <!-- FM 1: 64 - 84 MHz -->
+                    <div id="rowFM1" class="band-row">
+                      <strong>FM1</strong>
+                      <div class="band-scale-track">
+                        <span>64</span><span>68</span><span>72</span><span>76</span><span>80</span><span>84</span>
+                      </div>
+                      <span style="text-align:right">MHz</span>
+                    </div>
+
+                    <!-- FM 2: 84 - 104 MHz -->
+                    <div id="rowFM2" class="band-row band-active">
+                      <strong>FM2</strong>
+                      <div class="band-scale-track">
+                        <span>84</span><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span>
+                      </div>
+                      <span style="text-align:right">MHz</span>
+                    </div>
+
+                    <!-- FM 3: 104 - 124 MHz -->
+                    <div id="rowFM3" class="band-row">
+                      <strong>FM3</strong>
+                      <div class="band-scale-track">
+                        <span>104</span><span>108</span><span>112</span><span>116</span><span>120</span><span>124</span>
+                      </div>
+                      <span style="text-align:right">MHz</span>
+                    </div>
+                  </div>
+
+                  <div class="gold-rule"></div>
+
+                  <div class="controls-row">
+                    <!-- Sakelar 2 Posisi: OFF | ON (Default: ON) -->
+                    <div class="switch-group">
+                      <div class="switch-labels pos-2">
+                        <span>OFF</span><span>ON</span>
+                      </div>
+                      <div id="powerSwitchTrack" class="slide-switch-track pos-2">
+                        <div id="powerSwitchThumb" class="slide-chrome-thumb" style="width: calc(50% - 2px); transform: translateX(100%);"></div>
+                        <button type="button" class="slide-stop-btn" data-power="OFF" title="Matikan Radio (OFF)"></button>
+                        <button type="button" class="slide-stop-btn" data-power="ON" title="Nyalakan Radio (ON)"></button>
+                      </div>
+                    </div>
+
+                    <!-- 4 Tombol Tekan: MODE (Squelch), |<<, >||, >>| -->
+                    <div class="push-buttons-grid">
+                      <div class="push-btn-col">
+                        <span class="push-btn-lbl">MODE</span>
+                        <button id="btnModeSquelch" type="button" class="rect-push-btn" title="Squelch ON/OFF (Bisukan Kresek-Kresek)">SQ</button>
+                      </div>
+                      <div class="push-btn-col">
+                        <span class="push-btn-lbl">|&lt;&lt;</span>
+                        <button id="btnSeekPrev" type="button" class="rect-push-btn" title="Stasiun Sebelumnya">&#9198;</button>
+                      </div>
+                      <div class="push-btn-col">
+                        <span class="push-btn-lbl">&gt;||</span>
+                        <button id="btnPlayPause" type="button" class="rect-push-btn" title="Play / Pause">&#9199;</button>
+                      </div>
+                      <div class="push-btn-col">
+                        <span class="push-btn-lbl">&gt;&gt;|</span>
+                        <button id="btnSeekNext" type="button" class="rect-push-btn" title="Stasiun Berikutnya">&#9197;</button>
+                      </div>
+                    </div>
+
+                    <!-- Sakelar 3 Posisi: FM1 | FM2 | FM3 (Default: FM2) -->
+                    <div class="switch-group">
+                      <div class="switch-labels pos-3">
+                        <span>FM1</span><span>FM2</span><span>FM3</span>
+                      </div>
+                      <div id="bandSwitchTrack" class="slide-switch-track pos-3">
+                        <div id="bandSwitchThumb" class="slide-chrome-thumb" style="width: calc(33.33% - 2px); transform: translateX(100%);"></div>
+                        <button type="button" class="slide-stop-btn" data-band="FM1" title="FM 1 (64.0 – 84.0 MHz)"></button>
+                        <button type="button" class="slide-stop-btn" data-band="FM2" title="FM 2 (84.0 – 104.0 MHz)"></button>
+                        <button type="button" class="slide-stop-btn" data-band="FM3" title="FM 3 (104.0 – 124.0 MHz)"></button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- KOLOM KANAN: KENOP TUNING -->
+                <div class="knob-col">
+                  <span class="knob-label">TUNING</span>
+                  <div id="tuningKnob" class="knurled-knob" title="Putar, geser, atau scroll untuk menyetel frekuensi (0.1 MHz)">
+                    <div class="knurled-face">
+                      <div id="tuningCap" class="knurled-cap" style="transform: rotate(0deg);">
+                        <span class="knurled-dot"></span>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="tune-hint">SNAP &plusmn;0.20</span>
+                </div>
+
+              </div>
+
+              <div class="gold-rule"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. DOCK DIGITAL, PINDAH KOTA/WILAYAH & DAFTAR STASIUN
+         ========================================================= -->
+    <section id="dockPanel" class="dock-panel dock-lit">
+
+      <!-- Baris Display & Dual Meteran Analog -->
+      <div class="lcd-and-meters">
+        <div class="lcd-screen">
+          <div class="lcd-top-row">
+            <span id="lcdFreq" class="lcd-freq">91.1 MHz</span>
+            <span id="bandPill" class="pill band">FM 2</span>
+            <span id="regionPill" class="pill region">📍 Nasional (Kurasi)</span>
+            <span id="statusPill" class="pill standby">STANDBY</span>
+            <span id="stereoPill" class="pill stereo hidden">STEREO</span>
+            <span id="snapPill" class="pill snap hidden">SNAP LOCK</span>
+            <span id="squelchPill" class="pill squelch hidden">SQUELCH</span>
+          </div>
+          <div id="lcdStation" class="lcd-station">RRI Pro 1 Yogyakarta</div>
+          <div id="lcdMeta" class="lcd-meta">Siap diputar — klik stasiun, tombol &gt;||, atau geser dial</div>
+        </div>
+
+        <div class="meters-grid">
+          <!-- Analog SIGNAL Meter -->
+          <div class="analog-meter">
+            <div class="meter-header">
+              <span>SIGNAL</span>
+              <span id="signalPct">0%</span>
+            </div>
+            <svg class="meter-svg" viewBox="0 0 100 50">
+              <path d="M 14 44 A 38 38 0 0 1 86 44" fill="none" stroke="#57534e" stroke-width="2.5" stroke-dasharray="3 3" />
+              <path d="M 65 18 A 38 38 0 0 1 86 44" fill="none" stroke="#22c55e" stroke-width="2.5" />
+              <line id="signalNeedle" class="meter-needle" x1="50" y1="48" x2="50" y2="12" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
+              <circle cx="50" cy="48" r="4" fill="#d6d3d1" />
+            </svg>
+          </div>
+
+          <!-- Analog VU Meter -->
+          <div class="analog-meter">
+            <div class="meter-header">
+              <span>VU METER</span>
+              <span id="volPct">VOL 75%</span>
+            </div>
+            <svg class="meter-svg" viewBox="0 0 100 50">
+              <path d="M 14 44 A 38 38 0 0 1 68 18" fill="none" stroke="#57534e" stroke-width="2.5" stroke-dasharray="3 3" />
+              <path d="M 68 18 A 38 38 0 0 1 86 44" fill="none" stroke="#ef4444" stroke-width="2.5" />
+              <line id="vuNeedle" class="meter-needle" x1="50" y1="48" x2="50" y2="12" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" />
+              <circle cx="50" cy="48" r="4" fill="#d6d3d1" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Baris Pindah Kota / Wilayah Indonesia -->
+      <div class="region-box">
+        <div class="region-head">
+          <span>🗺️ Pindah Kota / Wilayah Indonesia</span>
+          <span class="region-sub">Jangkau ratusan stasiun FM se-Indonesia tanpa bikin dial penuh</span>
+        </div>
+        <div id="cityChips" class="city-chips">
+          <button type="button" class="city-chip active" data-city="Nasional">Nasional (Top)</button>
+          <button type="button" class="city-chip" data-city="Yogyakarta">Yogyakarta</button>
+          <button type="button" class="city-chip" data-city="Jakarta">Jakarta</button>
+          <button type="button" class="city-chip" data-city="Bandung">Bandung</button>
+          <button type="button" class="city-chip" data-city="Semarang">Semarang</button>
+          <button type="button" class="city-chip" data-city="Surabaya">Surabaya</button>
+          <button type="button" class="city-chip" data-city="Solo">Solo</button>
+          <button type="button" class="city-chip" data-city="Malang">Malang</button>
+          <button type="button" class="city-chip" data-city="Medan">Medan</button>
+          <button type="button" class="city-chip" data-city="Makassar">Makassar</button>
+          <button type="button" class="city-chip" data-city="Denpasar">Denpasar</button>
+          <button type="button" class="city-chip" data-city="Palembang">Palembang</button>
+          <button type="button" class="city-chip" data-city="Padang">Padang</button>
+          <button type="button" class="city-chip" data-city="Banjarmasin">Banjarmasin</button>
+          <button type="button" class="city-chip" data-city="Manado">Manado</button>
+        </div>
+        <div class="region-custom-row">
+          <input id="cityFreeInput" type="text" class="region-input" placeholder="Ketik kota/provinsi lain, misal: Pekalongan, Lampung, Aceh..." />
+          <button id="btnScanRegion" type="button" class="btn-primary">
+            <span id="scanIcon">📡</span>
+            <span>Scan Kota / Pindah</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Baris Toolbar Daftar Stasiun -->
+      <div class="toolbar-row">
+        <div id="filterTabs" class="filter-tabs">
+          <button type="button" class="filter-tab active" data-filter="ALL">Semua (<span id="cntAll">0</span>)</button>
+          <button type="button" class="filter-tab" data-filter="FM1">FM 1 (<span id="cntFM1">0</span>)</button>
+          <button type="button" class="filter-tab" data-filter="FM2">FM 2 (<span id="cntFM2">0</span>)</button>
+          <button type="button" class="filter-tab" data-filter="FM3">FM 3 (<span id="cntFM3">0</span>)</button>
+        </div>
+        <div class="toolbar-right">
+          <input id="searchInput" type="search" class="search-input" placeholder="Cari di daftar ini..." />
+          <button id="btnTurboToggle" type="button" class="btn-turbo">
+            <span id="turboLabel">⚡ Turbo Pre-Warm: ON</span>
+            <span id="warmCountBadge" style="opacity:0.85;">(0)</span>
+          </button>
+          <button id="btnOpenCustom" type="button" class="btn-secondary">➕ Tambah Stasiun</button>
+        </div>
+      </div>
+
+      <!-- Daftar Stasiun (Scrollable) -->
+      <div id="presetList" class="preset-grid"></div>
+
+      <p class="dock-tip">
+        Tip: Klik kota di atas untuk pindah wilayah, putar kenop <strong>TUNING</strong>, atau geser kaca dial. Ikon <strong>⚡</strong> menandakan stasiun tetangga siap menyala instan!
+      </p>
+    </section>
+
+  </main>
+
+  <!-- Toast Notifikasi -->
+  <div id="toastBox" class="toast-box"></div>
+
+  <!-- =========================================================
+       MODAL 1: KETIK NAMA PANGGILANMU (OPSI A)
+       ========================================================= -->
+  <div id="nicknameModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">✏️ Ketik Nama Panggilanmu</h2>
+        <button id="btnCloseNick" type="button" class="modal-close">&times;</button>
+      </div>
+      <p style="font-size:12px; color:#a8a29e; margin-bottom:12px;">
+        Ubah tulisan pada plat krom depan radio agar terasa seperti radio pribadimu. Tersimpan khusus di perangkat ini (standar bawaan: <strong>fatur62 classic FM</strong>).
+      </p>
+      <div class="emblem-preview-wrap">
+        <div class="emblem-preview-plate">
+          <div id="nickPreviewText" class="emblem-title">fatur62 classic FM</div>
+          <div class="emblem-sub">64.0 – 124.0 MHz</div>
+        </div>
+      </div>
+      <form id="nicknameForm">
+        <div class="form-group">
+          <label class="form-label" for="inpNickname">Nama Panggilan (maksimal 14 karakter)</label>
+          <input id="inpNickname" type="text" maxlength="14" class="form-input" placeholder="Contoh: Budi, Mas Joko..." autocomplete="off" />
+        </div>
+        <div class="modal-footer">
+          <button id="btnResetNick" type="button" class="btn-secondary">Reset ke fatur62</button>
+          <button type="submit" class="btn-primary">Simpan Nama</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: TAMBAH STASIUN (DENGAN AUTO-KONVERTER RADIO GARDEN)
+       ========================================================= -->
+  <div id="customModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">➕ Tambah Stasiun FM Kustom</h2>
+        <button id="btnCloseCustom" type="button" class="modal-close">&times;</button>
+      </div>
+      <form id="customForm">
+        <div class="form-group">
+          <label class="form-label" for="inpUrl">Alamat Stream HTTPS atau Link Radio Garden</label>
+          <input id="inpUrl" type="text" class="form-input" required placeholder="Tempel https://... atau https://radio.garden/listen/..." />
+          <div id="rgDetectBox" class="rg-detect-box hidden">
+            <div id="rgDetectText"></div>
+            <div id="rgConvertedUrl" class="rg-converted-url"></div>
+          </div>
+          <div id="httpWarnBox" class="http-warn-box hidden">
+            ⚠️ Link ini memakai <strong>http://</strong> biasa. Jika aplikasi dipasang online (GitHub Pages), browser dapat memblokir stream non-HTTPS.
+          </div>
+          <div class="test-stream-row">
+            <button id="btnTestStream" type="button" class="btn-secondary">🔊 Tes Suara</button>
+            <span id="testStreamStatus" class="test-stream-status"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inpName">Nama Stasiun</label>
+          <input id="inpName" type="text" class="form-input" required placeholder="Misal: Pop FM Semarang" />
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="inpBand">Sub-Band</label>
+            <select id="inpBand" class="form-select">
+              <option value="FM1">FM 1 (64.0 – 84.0 MHz)</option>
+              <option value="FM2" selected>FM 2 (84.0 – 104.0 MHz)</option>
+              <option value="FM3">FM 3 (104.0 – 124.0 MHz)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inpFreq">Frekuensi (MHz)</label>
+            <input id="inpFreq" type="number" step="0.1" min="64.0" max="124.0" class="form-input" required placeholder="103.6" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inpCity">Kota / Genre (Opsional)</label>
+          <input id="inpCity" type="text" class="form-input" placeholder="Semarang • Hits" />
+        </div>
+        <div class="modal-footer">
+          <button id="btnCancelCustom" type="button" class="btn-secondary">Batal</button>
+          <button type="submit" class="btn-primary">Simpan &amp; Putar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: BACA SAYA + LISENSI MIT
+       ========================================================= -->
+  <div id="readmeModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">📖 Baca Saya &bull; fatur62 classic FM</h2>
+        <button id="btnCloseReadme" type="button" class="modal-close">&times;</button>
+      </div>
+      <div style="font-size:12.5px; line-height:1.58; display:flex; flex-direction:column; gap:10px;">
+        <p><strong>fatur62 classic FM</strong> adalah Web Tuner FM bergaya radio meja kayu analog era 1960-an dengan jangkauan <strong>Ultra-Wideband 64.0 – 124.0 MHz</strong> (FM1, FM2, FM3).</p>
+        <ul style="padding-left:18px; display:flex; flex-direction:column; gap:5px;">
+          <li><strong>Sakelar OFF / ON:</strong> Geser ke <strong>ON</strong> untuk menyalakan lampu dial amber dan LED daya merah. Sentuh stasiun, tombol <strong>&gt;||</strong>, atau putar kenop untuk mulai mendengarkan.</li>
+          <li><strong>Kenop Tuning &amp; Magnetic Auto-Snap (&plusmn;0.20 MHz):</strong> Putar kenop <strong>TUNING</strong> atau geser langsung kaca dial. Saat dilepas dekat titik hijau, jarum otomatis mengunci tepat ke stasiun (<em>SNAP LOCK</em>).</li>
+          <li><strong>🗺️ Pindah Kota / Wilayah:</strong> Pilih kota cepat (Yogyakarta, Jakarta, Surabaya, dll.) atau ketik nama kota/provinsi lain lalu klik <strong>Scan Kota / Pindah</strong> untuk menarik stasiun FM lokal dari direktori publik tanpa membuat dial penuh sesak.</li>
+          <li><strong>⚡ Turbo Pre-Warm &amp; Squelch (MODE):</strong> Turbo Pre-Warm menyiapkan 1 stasiun tetangga kiri &amp; kanan secara senyap agar perpindahan terasa hampir tanpa jeda (<em>⚡ INSTAN</em>). Tekan tombol <strong>MODE (SQ)</strong> untuk membisukan suara kresek-kresek FM.</li>
+          <li><strong>✏️ Nama Kamu:</strong> Ganti tulisan plat krom depan radio menjadi nama panggilanmu sendiri. Standar bawaan tetap <em>fatur62 classic FM</em>.</li>
+          <li><strong>➕ Tambah Stasiun &amp; Radio Garden:</strong> Tempel langsung link halaman <code>radio.garden/listen/...</code> atau link stream <code>https://</code>, lalu uji dengan tombol <strong>🔊 Tes Suara</strong> sebelum disimpan.</li>
+          <li><strong>📲 Preview Gambar WA di GitHub Pages:</strong> Upload 1 file gambar radio bernama <code>cover.jpg</code> (1200&times;630 px) di folder yang sama dengan <code>index.html</code>, lalu sesuaikan URL <code>og:image</code> di bagian <code>&lt;head&gt;</code> agar gambar radio muncul di posisi paling atas saat link dibagikan ke WhatsApp.</li>
+        </ul>
+        <div class="license-box">
+          <div style="color:#fcd34d; font-weight:700; margin-bottom:4px;">MIT License &mdash; fatur62 classic FM</div>
+          <div>Copyright (c) 2026 fatur62</div>
+          <p style="margin-top:6px;">
+            Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+          </p>
+          <p style="margin-top:6px;">
+            The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+          </p>
+          <p style="margin-top:6px;">
+            THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+          </p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btnOkReadme" type="button" class="btn-primary">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: ULTRA-WIDEBAND FM, PINDAH KOTA & 3-DECK ENGINE
+       ========================================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      'use strict';
+
+      // =======================================================
+      // 1. SAFE HELPERS
+      // =======================================================
+      function safeStorageGet(key) {
+        try {
+          return window.localStorage ? window.localStorage.getItem(key) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function safeStorageSet(key, val) {
+        try {
+          if (window.localStorage) window.localStorage.setItem(key, val);
+        } catch (e) {}
+      }
+
+      function safeStorageRemove(key) {
+        try {
+          if (window.localStorage) window.localStorage.removeItem(key);
+        } catch (e) {}
+      }
+
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      function on(el, evt, fn, opts) {
+        if (el) el.addEventListener(evt, fn, opts);
+      }
+
+      function clamp(v, min, max) {
+        return Math.min(max, Math.max(min, v));
+      }
+
+      const toastBox = $('toastBox');
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!toastBox) return;
+        toastBox.textContent = msg;
+        toastBox.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastBox.classList.remove('show');
+        }, 3200);
+      }
+
+      // =======================================================
+      // 2. KONFIGURASI BAND & STASIUN KURASI INDONESIA (18 HTTPS)
+      // =======================================================
+      const BANDS = {
+        FM1: { min: 64.0,  max: 84.0,  label: 'FM 1', capture: 0.30, lock: 0.14 },
+        FM2: { min: 84.0,  max: 104.0, label: 'FM 2', capture: 0.30, lock: 0.14 },
+        FM3: { min: 104.0, max: 124.0, label: 'FM 3', capture: 0.30, lock: 0.14 }
+      };
+
+      const STORAGE_CUSTOM_KEY = 'fatur62_classic_fm_custom_v3';
+      const STORAGE_NICK_KEY   = 'fatur62_classic_fm_nickname_v1';
+      const SNAP_RADIUS        = 0.20;
+      const TUNING_DEBOUNCE_MS = 60;
+
+      const CURATED_STATIONS = [
+        // FM 1 (64.0 – 84.0 MHz)
+        { id: 'cur-1',  freq: 66.2,  name: 'RRI Pro 4 Budaya Jogja', city: 'Yogyakarta', url: 'https://stream-node0.rri.co.id/streaming/17/9017/rrijogjapro4.mp3' },
+        { id: 'cur-2',  freq: 69.8,  name: 'RRI Voice of Indonesia', city: 'Nasional',   url: 'https://stream-node1.rri.co.id/streaming/25/9025/rrivoi.mp3' },
+        { id: 'cur-3',  freq: 73.4,  name: 'RRI Pro 4 Jakarta',      city: 'Jakarta',    url: 'https://stream-node1.rri.co.id/streaming/25/9025/rrijakartapro4.mp3' },
+        { id: 'cur-4',  freq: 76.8,  name: 'RRI Pro 1 Bandung',      city: 'Bandung',    url: 'https://stream-node0.rri.co.id/streaming/14/9014/rribandungpro1.mp3' },
+        { id: 'cur-5',  freq: 79.6,  name: 'RRI Pro 2 Bandung',      city: 'Bandung',    url: 'https://stream-node0.rri.co.id/streaming/14/9014/rribandungpro2.mp3' },
+        { id: 'cur-6',  freq: 82.4,  name: 'RRI Pro 1 Semarang',     city: 'Semarang',   url: 'https://stream-node0.rri.co.id/streaming/16/9016/rrisemarangpro1.mp3' },
+
+        // FM 2 (84.0 – 104.0 MHz)
+        { id: 'cur-7',  freq: 87.6,  name: 'Hard Rock FM Jakarta',   city: 'Jakarta',    url: 'https://n09.radiojar.com/7csmg90fuqruv' },
+        { id: 'cur-8',  freq: 88.8,  name: 'RRI Pro 3 Nasional',     city: 'Nasional',   url: 'https://stream-node1.rri.co.id/streaming/25/9025/rripro3.mp3' },
+        { id: 'cur-9',  freq: 91.1,  name: 'RRI Pro 1 Yogyakarta',   city: 'Yogyakarta', url: 'https://stream-node0.rri.co.id/streaming/17/9017/rrijogjapro1.mp3' },
+        { id: 'cur-10', freq: 95.2,  name: 'RRI Pro 2 Surabaya',     city: 'Surabaya',   url: 'https://stream-node0.rri.co.id/streaming/18/9018/rrisurabayapro2.mp3' },
+        { id: 'cur-11', freq: 98.7,  name: 'Gen FM Jakarta',         city: 'Jakarta',    url: 'https://22283.live.streamtheworld.com/GENFM_SC' },
+        { id: 'cur-12', freq: 99.1,  name: 'Delta FM Jakarta',       city: 'Jakarta',    url: 'https://s1.cloudmu.id/listen/delta_fm/radio.mp3' },
+        { id: 'cur-13', freq: 101.7, name: 'Swaragama FM Jogja',     city: 'Yogyakarta', url: 'https://s1.cloudmu.id/listen/swaragama_fm/radio.mp3' },
+        { id: 'cur-14', freq: 102.2, name: 'Prambors FM Jakarta',    city: 'Jakarta',    url: 'https://28093.live.streamtheworld.com/PRAMBORS_FMAAC.aac' },
+
+        // FM 3 (104.0 – 124.0 MHz)
+        { id: 'cur-15', freq: 105.9, name: 'Ardan FM Bandung',       city: 'Bandung',    url: 'https://stream.ardanradio.com:8000/ardan' },
+        { id: 'cur-16', freq: 108.4, name: 'RRI Pro 2 Yogyakarta',   city: 'Yogyakarta', url: 'https://stream-node0.rri.co.id/streaming/17/9017/rrijogjapro2.mp3' },
+        { id: 'cur-17', freq: 112.6, name: 'RRI Pro 1 Surabaya',     city: 'Surabaya',   url: 'https://stream-node0.rri.co.id/streaming/18/9018/rrisurabayapro1.mp3' },
+        { id: 'cur-18', freq: 118.2, name: 'RRI Pro 1 Makassar',     city: 'Makassar',   url: 'https://stream-node0.rri.co.id/streaming/22/9022/rrimakassarpro1.mp3' }
+      ];
+
+      // =======================================================
+      // 3. STATE APLIKASI
+      // =======================================================
+      let isPowerOn = true; // Default ON (standby siap putar)
+      let audioUnlocked = false;
+      let activeBand = 'FM2';
+      let activeRegion = 'Nasional (Kurasi)';
+      let activeFilter = 'ALL';
+      let searchQuery = '';
+      let isSquelchOn = false;
+      let isMuted = false;
+      let isTurboOn = true;
+      let volume = 0.75;
+      let tuningKnobAngle = 0;
+      let userNickname = '';
+
+      const bandFreqs = { FM1: 69.8, FM2: 91.1, FM3: 108.4 };
+
+      let baseStations = CURATED_STATIONS.slice();
+      let customStations = [];
+      let activeStation = null;
+      let snapLocked = false;
+      let playbackStatus = 'STANDBY';
+
+      let debounceTimer = null;
+      let glideRaf = null;
+      let volumeFadeRaf = null;
+
+      // Web Audio API (khusus desis FM & klik sakelar; BUKAN untuk <audio> stream)
+      let audioCtx = null;
+      let staticGain = null;
+      let staticStarted = false;
+
+      // =======================================================
+      // 4. REFERENSI DOM
+      // =======================================================
+      const radioUnit = $('radioUnit');
+      const dockPanel = $('dockPanel');
+      const grilleSlats = $('grilleSlats');
+      const speakerLeft = $('speakerLeft');
+      const speakerRight = $('speakerRight');
+      const emblemTitle = $('emblemTitle');
+
+      const dialWindow = $('dialWindow');
+      const dialNeedle = $('dialNeedle');
+      const dialStationDots = $('dialStationDots');
+      const rowFM1 = $('rowFM1');
+      const rowFM2 = $('rowFM2');
+      const rowFM3 = $('rowFM3');
+
+      const powerSwitchThumb = $('powerSwitchThumb');
+      const bandSwitchThumb = $('bandSwitchThumb');
+      const btnModeSquelch = $('btnModeSquelch');
+      const btnSeekPrev = $('btnSeekPrev');
+      const btnPlayPause = $('btnPlayPause');
+      const btnSeekNext = $('btnSeekNext');
+
+      const volumeKnob = $('volumeKnob');
+      const volumeCap = $('volumeCap');
+      const tuningKnob = $('tuningKnob');
+      const tuningCap = $('tuningCap');
+
+      const lcdFreq = $('lcdFreq');
+      const bandPill = $('bandPill');
+      const regionPill = $('regionPill');
+      const statusPill = $('statusPill');
+      const stereoPill = $('stereoPill');
+      const snapPill = $('snapPill');
+      const squelchPill = $('squelchPill');
+      const lcdStation = $('lcdStation');
+      const lcdMeta = $('lcdMeta');
+
+      const signalPct = $('signalPct');
+      const volPct = $('volPct');
+      const signalNeedle = $('signalNeedle');
+      const vuNeedle = $('vuNeedle');
+
+      const cityChips = $('cityChips');
+      const cityFreeInput = $('cityFreeInput');
+      const btnScanRegion = $('btnScanRegion');
+      const scanIcon = $('scanIcon');
+
+      const btnTurboToggle = $('btnTurboToggle');
+      const turboLabel = $('turboLabel');
+      const warmCountBadge = $('warmCountBadge');
+      const btnOpenCustom = $('btnOpenCustom');
+
+      const cntAll = $('cntAll');
+      const cntFM1 = $('cntFM1');
+      const cntFM2 = $('cntFM2');
+      const cntFM3 = $('cntFM3');
+      const searchInput = $('searchInput');
+      const presetList = $('presetList');
+
+      // Modals & Header Buttons
+      const btnNickname = $('btnNickname');
+      const btnReadme = $('btnReadme');
+      const btnShareWa = $('btnShareWa');
+
+      const nicknameModal = $('nicknameModal');
+      const btnCloseNick = $('btnCloseNick');
+      const nicknameForm = $('nicknameForm');
+      const inpNickname = $('inpNickname');
+      const nickPreviewText = $('nickPreviewText');
+      const btnResetNick = $('btnResetNick');
+
+      const customModal = $('customModal');
+      const btnCloseCustom = $('btnCloseCustom');
+      const btnCancelCustom = $('btnCancelCustom');
+      const customForm = $('customForm');
+      const inpUrl = $('inpUrl');
+      const inpName = $('inpName');
+      const inpBand = $('inpBand');
+      const inpFreq = $('inpFreq');
+      const inpCity = $('inpCity');
+      const rgDetectBox = $('rgDetectBox');
+      const rgDetectText = $('rgDetectText');
+      const rgConvertedUrl = $('rgConvertedUrl');
+      const httpWarnBox = $('httpWarnBox');
+      const btnTestStream = $('btnTestStream');
+      const testStreamStatus = $('testStreamStatus');
+
+      const readmeModal = $('readmeModal');
+      const btnCloseReadme = $('btnCloseReadme');
+      const btnOkReadme = $('btnOkReadme');
+
+      // =======================================================
+      // 5. RENDER 17 BILAH GRIL SPEAKER
+      // =======================================================
+      function renderGrilleSlats() {
+        if (!grilleSlats) return;
+        let html = '';
+        for (let i = 0; i < 17; i++) {
+          html += '<div class="grille-slat"></div>';
+        }
+        grilleSlats.innerHTML = html;
+      }
+
+      // =======================================================
+      // 6. FITUR NAMA PANGGILAN PERSONAL (OPSI A)
+      // =======================================================
+      function getBrandDisplayName() {
+        const clean = (userNickname || '').trim();
+        return (clean ? clean : 'fatur62') + ' classic FM';
+      }
+
+      function applyBrandName() {
+        const displayName = getBrandDisplayName();
+        if (emblemTitle) emblemTitle.textContent = displayName;
+        document.title = displayName;
+      }
+
+      function loadNickname() {
+        const saved = safeStorageGet(STORAGE_NICK_KEY);
+        userNickname = saved ? saved.trim().slice(0, 14) : '';
+        applyBrandName();
+      }
+
+      // =======================================================
+      // 7. MANAJEMEN STASIUN & BAND HELPERS
+      // =======================================================
+      function loadCustom() {
+        try {
+          const raw = safeStorageGet(STORAGE_CUSTOM_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) customStations = parsed;
+          }
+        } catch (e) {
+          customStations = [];
+        }
+      }
+
+      function saveCustom() {
+        safeStorageSet(STORAGE_CUSTOM_KEY, JSON.stringify(customStations));
+      }
+
+      function getBandForFreq(f) {
+        if (f < 84.0) return 'FM1';
+        if (f < 104.0) return 'FM2';
+        return 'FM3';
+      }
+
+      function freqToPct(bandKey, freq) {
+        const cfg = BANDS[bandKey];
+        return clamp(((freq - cfg.min) / (cfg.max - cfg.min)) * 100, 0, 100);
+      }
+
+      function getAllStations() {
+        return baseStations.concat(customStations).sort(function (a, b) {
+          return a.freq - b.freq;
+        });
+      }
+
+      function getStationsInBand(bandKey) {
+        const cfg = BANDS[bandKey];
+        return getAllStations().filter(function (s) {
+          return s.freq >= cfg.min && s.freq <= cfg.max;
+        });
+      }
+
+      // =======================================================
+      // 8. WEB AUDIO API (DESIS FM ANALOG & KLIK MEKANIS)
+      // =======================================================
+      function unlockAudioEngine() {
+        if (audioUnlocked) {
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(function () {});
+          }
+          return;
+        }
+        audioUnlocked = true;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          audioCtx = new AC();
+          const bufferSize = audioCtx.sampleRate * 2;
+          const noiseBuf = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const out = noiseBuf.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            out[i] = Math.random() * 2 - 1;
+          }
+          const src = audioCtx.createBufferSource();
+          src.buffer = noiseBuf;
+          src.loop = true;
+
+          const bp = audioCtx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.value = 1850;
+          bp.Q.value = 0.7;
+
+          staticGain = audioCtx.createGain();
+          staticGain.gain.value = 0;
+
+          src.connect(bp);
+          bp.connect(staticGain);
+          staticGain.connect(audioCtx.destination);
+          src.start(0);
+          staticStarted = true;
+        } catch (e) {}
+      }
+
+      function setStaticLevel(level) {
+        if (!staticStarted || !staticGain || !audioCtx) return;
+        const target = (!isPowerOn || isMuted || isSquelchOn) ? 0 : clamp(level, 0, 0.22) * volume;
+        try {
+          staticGain.gain.setTargetAtTime(target, audioCtx.currentTime, 0.04);
+        } catch (e) {
+          staticGain.gain.value = target;
+        }
+      }
+
+      function playClick(freqHz) {
+        if (!audioCtx || audioCtx.state !== 'running') return;
+        try {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freqHz || 600, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(140, audioCtx.currentTime + 0.035);
+          g.gain.setValueAtTime(0.08 * Math.max(0.3, volume), audioCtx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+          osc.connect(g);
+          g.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.045);
+        } catch (e) {}
+      }
+
+      // =======================================================
+      // 9. 3-DECK TURBO PRE-WARMING AUDIO ENGINE (DIRECT <audio>)
+      // =======================================================
+      function createDeck(idx) {
+        const el = document.createElement('audio');
+        el.preload = 'none';
+        el.playsInline = true;
+        el.muted = true;
+        el.volume = 0;
+        const deck = {
+          idx: idx,
+          el: el,
+          stationId: null,
+          url: null,
+          ready: false,
+          failed: false
+        };
+
+        el.addEventListener('playing', function () {
+          deck.ready = true;
+          deck.failed = false;
+          if (deck === activeDeck && isPowerOn && !isMuted) {
+            playbackStatus = 'ON AIR';
+            updateStatusUI();
+          }
+          updateWarmBadges();
+        });
+
+        el.addEventListener('waiting', function () {
+          if (deck === activeDeck && isPowerOn && !isMuted && playbackStatus !== 'INSTANT') {
+            playbackStatus = 'BUFFERING';
+            updateStatusUI();
+          }
+        });
+
+        el.addEventListener('error', function () {
+          deck.ready = false;
+          deck.failed = true;
+          if (deck === activeDeck && isPowerOn && activeStation) {
+            playbackStatus = 'OFFLINE';
+            updateStatusUI();
+          }
+          updateWarmBadges();
+        });
+
+        return deck;
+      }
+
+      const decks = [createDeck(0), createDeck(1), createDeck(2)];
+      let activeDeck = decks[0];
+
+      function stopDeck(deck) {
+        deck.stationId = null;
+        deck.url = null;
+        deck.ready = false;
+        deck.failed = false;
+        try {
+          deck.el.pause();
+          deck.el.muted = true;
+          deck.el.volume = 0;
+          deck.el.removeAttribute('src');
+          deck.el.load();
+        } catch (e) {}
+      }
+
+      function stopAllDecks() {
+        decks.forEach(stopDeck);
+        updateWarmBadges();
+      }
+
+      function smoothFadeActiveVolume(targetVol) {
+        cancelAnimationFrame(volumeFadeRaf);
+        const el = activeDeck.el;
+        const startVol = el.volume || 0;
+        const startTime = performance.now();
+        const dur = 110;
+        function step(now) {
+          const t = clamp((now - startTime) / dur, 0, 1);
+          el.volume = clamp(startVol + (targetVol - startVol) * t, 0, 1);
+          if (t < 1) volumeFadeRaf = requestAnimationFrame(step);
+        }
+        volumeFadeRaf = requestAnimationFrame(step);
+      }
+
+      function getWarmedStationIds() {
+        const set = new Set();
+        decks.forEach(function (d) {
+          if (d !== activeDeck && d.stationId && d.ready) set.add(d.stationId);
+        });
+        return set;
+      }
+
+      function updateWarmBadges() {
+        const warmed = getWarmedStationIds();
+        if (warmCountBadge) {
+          warmCountBadge.textContent = '(' + warmed.size + ')';
+        }
+        renderDialDots();
+        renderPresetList();
+      }
+
+      function prewarmNeighbors(currentStation) {
+        if (!isPowerOn || !isTurboOn || !audioUnlocked || !currentStation) {
+          decks.forEach(function (d) {
+            if (d !== activeDeck) stopDeck(d);
+          });
+          updateWarmBadges();
+          return;
+        }
+
+        const all = getAllStations();
+        const idx = all.findIndex(function (s) { return s.id === currentStation.id; });
+        const targets = [];
+        if (idx > 0) targets.push(all[idx - 1]);
+        if (idx >= 0 && idx < all.length - 1) targets.push(all[idx + 1]);
+
+        const idleDecks = decks.filter(function (d) { return d !== activeDeck; });
+
+        idleDecks.forEach(function (deck, i) {
+          const st = targets[i];
+          if (!st) {
+            stopDeck(deck);
+            return;
+          }
+          if (deck.stationId === st.id && !deck.failed) {
+            deck.el.muted = true;
+            deck.el.volume = 0;
+            return;
+          }
+          deck.stationId = st.id;
+          deck.url = st.url;
+          deck.ready = false;
+          deck.failed = false;
+          deck.el.muted = true;
+          deck.el.volume = 0;
+          deck.el.src = st.url;
+          const p = deck.el.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(function () {});
+          }
+        });
+      }
+
+      function playStation(st, signalStrength) {
+        if (!isPowerOn || !audioUnlocked || !st) return;
+
+        // Cek apakah stasiun sudah aktif di salah satu deck (termasuk yang pre-warmed)
+        let matchDeck = decks.find(function (d) {
+          return d.stationId === st.id && !d.failed;
+        });
+
+        const targetVol = isMuted ? 0 : clamp(volume * signalStrength, 0, 1);
+
+        if (matchDeck) {
+          if (matchDeck !== activeDeck) {
+            activeDeck.el.muted = true;
+            activeDeck.el.volume = 0;
+            activeDeck = matchDeck;
+            activeDeck.el.muted = isMuted;
+            smoothFadeActiveVolume(targetVol);
+            playbackStatus = activeDeck.ready ? 'INSTANT' : 'BUFFERING';
+          } else {
+            activeDeck.el.muted = isMuted;
+            activeDeck.el.volume = targetVol;
+            if (activeDeck.el.paused && !isMuted) {
+              const p = activeDeck.el.play();
+              if (p && typeof p.catch === 'function') p.catch(function () {});
+            }
+          }
+          updateStatusUI();
+          prewarmNeighbors(st);
+          return;
+        }
+
+        // Jika belum ada di deck mana pun, muat di activeDeck
+        activeDeck.stationId = st.id;
+        activeDeck.url = st.url;
+        activeDeck.ready = false;
+        activeDeck.failed = false;
+        activeDeck.el.src = st.url;
+        activeDeck.el.muted = isMuted;
+        activeDeck.el.volume = targetVol;
+        playbackStatus = 'BUFFERING';
+        updateStatusUI();
+
+        const p = activeDeck.el.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(function () {
+            if (activeDeck.stationId === st.id) {
+              playbackStatus = 'OFFLINE';
+              updateStatusUI();
+            }
+          });
+        }
+        prewarmNeighbors(st);
+      }
+
+      // =======================================================
+      // 10. TUNER, DIAL, METERS & UI SYNC
+      // =======================================================
+      function renderDialDots() {
+        if (!dialStationDots) return;
+        const list = getStationsInBand(activeBand);
+        const warmed = getWarmedStationIds();
+        let html = '';
+        list.forEach(function (st) {
+          const leftPct = freqToPct(activeBand, st.freq);
+          const cls = warmed.has(st.id) ? 'dial-station-dot is-warmed' : 'dial-station-dot';
+          html += '<div class="' + cls + '" style="left:' + leftPct.toFixed(2) + '%;" title="' + st.name + ' (' + st.freq.toFixed(1) + ' MHz)"></div>';
+        });
+        dialStationDots.innerHTML = html;
+      }
+
+      function updateStatusUI() {
+        if (!statusPill) return;
+        statusPill.className = 'pill';
+        if (!isPowerOn) {
+          statusPill.classList.add('off');
+          statusPill.textContent = 'OFF';
+        } else if (!audioUnlocked) {
+          statusPill.classList.add('standby');
+          statusPill.textContent = 'STANDBY';
+        } else if (isMuted) {
+          statusPill.classList.add('off');
+          statusPill.textContent = 'PAUSED';
+        } else if (playbackStatus === 'INSTANT') {
+          statusPill.classList.add('instant');
+          statusPill.textContent = '⚡ INSTAN';
+        } else if (playbackStatus === 'ON AIR') {
+          statusPill.classList.add('onair');
+          statusPill.textContent = 'ON AIR';
+        } else if (playbackStatus === 'BUFFERING') {
+          statusPill.classList.add('buffering');
+          statusPill.textContent = 'BUFFERING';
+        } else if (playbackStatus === 'OFFLINE') {
+          statusPill.classList.add('offline');
+          statusPill.textContent = 'OFFLINE';
+        } else {
+          statusPill.classList.add('tuning');
+          statusPill.textContent = 'TUNING';
+        }
+
+        if (stereoPill) {
+          const isStereo = isPowerOn && audioUnlocked && !isMuted && activeStation && (playbackStatus === 'ON AIR' || playbackStatus === 'INSTANT');
+          stereoPill.classList.toggle('hidden', !isStereo);
+        }
+        if (snapPill) {
+          snapPill.classList.toggle('hidden', !(isPowerOn && snapLocked && activeStation));
+        }
+        if (squelchPill) {
+          squelchPill.classList.toggle('hidden', !isSquelchOn);
+        }
+      }
+
+      function updateTuner(fromUserInteract) {
+        const cfg = BANDS[activeBand];
+        const freq = clamp(Math.round(bandFreqs[activeBand] * 10) / 10, cfg.min, cfg.max);
+        bandFreqs[activeBand] = freq;
+
+        // Posisi jarum dial
+        if (dialNeedle) {
+          dialNeedle.style.left = freqToPct(activeBand, freq).toFixed(2) + '%';
+        }
+
+        // Highlight baris band aktif
+        if (rowFM1) rowFM1.classList.toggle('band-active', activeBand === 'FM1');
+        if (rowFM2) rowFM2.classList.toggle('band-active', activeBand === 'FM2');
+        if (rowFM3) rowFM3.classList.toggle('band-active', activeBand === 'FM3');
+
+        // LCD frekuensi & band
+        if (lcdFreq) lcdFreq.textContent = freq.toFixed(1) + ' MHz';
+        if (bandPill) bandPill.textContent = cfg.label;
+        if (regionPill) regionPill.textContent = '📍 ' + activeRegion;
+
+        // Cari stasiun terdekat di band aktif
+        const list = getStationsInBand(activeBand);
+        let nearest = null;
+        let minDiff = Infinity;
+        list.forEach(function (st) {
+          const d = Math.abs(st.freq - freq);
+          if (d < minDiff) {
+            minDiff = d;
+            nearest = st;
+          }
+        });
+
+        let signal = 0;
+        let matched = null;
+        if (nearest && minDiff <= cfg.capture) {
+          signal = clamp(1 - (minDiff / cfg.capture), 0, 1);
+          if (minDiff <= cfg.lock) {
+            signal = 1;
+            matched = nearest;
+          } else {
+            matched = nearest;
+          }
+        }
+
+        activeStation = matched;
+
+        // Update meteran signal
+        const sigVal = isPowerOn ? Math.round(signal * 100) : 0;
+        if (signalPct) signalPct.textContent = sigVal + '%';
+        if (signalNeedle) {
+          const deg = -48 + (sigVal / 100) * 96;
+          signalNeedle.style.transform = 'rotate(' + deg.toFixed(1) + 'deg)';
+        }
+
+        // Update LCD info stasiun
+        if (!isPowerOn) {
+          if (lcdStation) lcdStation.textContent = 'Radio Dimatikan';
+          if (lcdMeta) lcdMeta.textContent = 'Geser sakelar ke ON untuk menyalakan radio';
+          setStaticLevel(0);
+          updateStatusUI();
+          return;
+        }
+
+        if (matched) {
+          if (lcdStation) lcdStation.textContent = matched.name;
+          if (lcdMeta) lcdMeta.textContent = (matched.city || 'Indonesia') + ' • ' + matched.freq.toFixed(1) + ' MHz';
+        } else {
+          if (lcdStation) lcdStation.textContent = 'Mencari Gelombang FM...';
+          if (lcdMeta) lcdMeta.textContent = 'Putar kenop TUNING menuju titik hijau terdekat';
+        }
+
+        // Efek suara kresek-kresek real-time
+        if (audioUnlocked) {
+          const staticAmt = matched ? (1 - signal) * 0.16 : 0.15;
+          setStaticLevel(staticAmt);
+        }
+
+        // Debounce 60ms untuk mengganti stream agar ringan saat kenop diputar cepat
+        clearTimeout(debounceTimer);
+        if (audioUnlocked) {
+          if (matched) {
+            debounceTimer = setTimeout(function () {
+              playStation(matched, Math.max(0.35, signal));
+            }, TUNING_DEBOUNCE_MS);
+          } else {
+            if (activeDeck && activeDeck.el) {
+              activeDeck.el.muted = true;
+              activeDeck.el.volume = 0;
+            }
+            playbackStatus = 'TUNING';
+            updateStatusUI();
+          }
+        } else if (fromUserInteract) {
+          unlockAudioEngine();
+          if (matched) playStation(matched, Math.max(0.35, signal));
+        }
+
+        updateStatusUI();
+        renderPresetList();
+      }
+
+      function applyMagneticSnap() {
+        if (!isPowerOn) return;
+        const freq = bandFreqs[activeBand];
+        const list = getStationsInBand(activeBand);
+        let nearest = null;
+        let minDiff = Infinity;
+        list.forEach(function (st) {
+          const d = Math.abs(st.freq - freq);
+          if (d < minDiff) {
+            minDiff = d;
+            nearest = st;
+          }
+        });
+        if (nearest && minDiff <= SNAP_RADIUS && minDiff > 0.01) {
+          snapLocked = true;
+          bandFreqs[activeBand] = nearest.freq;
+          playClick(820);
+          updateTuner(true);
+        } else {
+          snapLocked = (nearest && minDiff <= 0.05);
+          updateStatusUI();
+        }
+      }
+
+      function glideToFreq(targetFreq, autoPlay, durationMs) {
+        cancelAnimationFrame(glideRaf);
+        const targetBand = getBandForFreq(targetFreq);
+        if (targetBand !== activeBand) {
+          setBand(targetBand, true);
+        }
+        const startFreq = bandFreqs[activeBand];
+        const dur = durationMs || 260;
+        const startTime = performance.now();
+
+        function step(now) {
+          const t = clamp((now - startTime) / dur, 0, 1);
+          const ease = 1 - Math.pow(1 - t, 3);
+          bandFreqs[activeBand] = startFreq + (targetFreq - startFreq) * ease;
+          tuningKnobAngle += (targetFreq - startFreq) * 2.5;
+          if (tuningCap) tuningCap.style.transform = 'rotate(' + tuningKnobAngle.toFixed(1) + 'deg)';
+          updateTuner(false);
+          if (t < 1) {
+            glideRaf = requestAnimationFrame(step);
+          } else {
+            bandFreqs[activeBand] = targetFreq;
+            snapLocked = true;
+            updateTuner(autoPlay);
+          }
+        }
+        glideRaf = requestAnimationFrame(step);
+      }
+
+      function setPower(onState) {
+        isPowerOn = onState;
+        if (radioUnit) radioUnit.classList.toggle('radio-on', isPowerOn);
+        if (dockPanel) dockPanel.classList.toggle('dock-lit', isPowerOn);
+        if (powerSwitchThumb) {
+          powerSwitchThumb.style.transform = isPowerOn ? 'translateX(100%)' : 'translateX(0%)';
+        }
+        if (isPowerOn) {
+          unlockAudioEngine();
+          playClick(640);
+          isMuted = false;
+          updateTuner(true);
+        } else {
+          playClick(420);
+          stopAllDecks();
+          setStaticLevel(0);
+          playbackStatus = 'OFF';
+          updateTuner(false);
+        }
+      }
+
+      function setBand(bandKey, silent) {
+        if (!BANDS[bandKey]) return;
+        activeBand = bandKey;
+        const idx = ['FM1', 'FM2', 'FM3'].indexOf(bandKey);
+        if (bandSwitchThumb) {
+          bandSwitchThumb.style.transform = 'translateX(' + (idx * 100) + '%)';
+        }
+        if (!silent) playClick(560);
+        snapLocked = false;
+        renderDialDots();
+        updateTuner(false);
+      }
+
+      function syncVolumeUI() {
+        const deg = -135 + volume * 270;
+        if (volumeCap) volumeCap.style.transform = 'rotate(' + deg.toFixed(1) + 'deg)';
+        if (volPct) volPct.textContent = 'VOL ' + Math.round(volume * 100) + '%';
+        if (activeDeck && activeDeck.el && isPowerOn && !isMuted) {
+          activeDeck.el.volume = clamp(volume, 0, 1);
+        }
+      }
+
+      // Animasi VU Meter & denyut cone speaker
+      function animateAudioVisuals() {
+        const isPlaying = isPowerOn && audioUnlocked && !isMuted && activeStation && (playbackStatus === 'ON AIR' || playbackStatus === 'INSTANT');
+        let vuAngle = -48;
+        let coneScale = 1;
+        if (isPlaying) {
+          const wave = Math.sin(performance.now() * 0.012) * 0.22 + Math.random() * 0.45;
+          const level = clamp((0.35 + wave) * volume, 0.08, 0.95);
+          vuAngle = -48 + level * 96;
+          coneScale = 1 + level * 0.045;
+        }
+        if (vuNeedle) vuNeedle.style.transform = 'rotate(' + vuAngle.toFixed(1) + 'deg)';
+        if (speakerLeft) speakerLeft.style.transform = 'translateY(-50%) scale(' + coneScale.toFixed(3) + ')';
+        if (speakerRight) speakerRight.style.transform = 'translateY(-50%) scale(' + coneScale.toFixed(3) + ')';
+        requestAnimationFrame(animateAudioVisuals);
+      }
+
+      // =======================================================
+      // 11. DAFTAR STASIUN, FILTER & PINDAH KOTA / WILAYAH
+      // =======================================================
+      function renderPresetList() {
+        if (!presetList) return;
+        const all = getAllStations();
+        const f1 = all.filter(function (s) { return getBandForFreq(s.freq) === 'FM1'; });
+        const f2 = all.filter(function (s) { return getBandForFreq(s.freq) === 'FM2'; });
+        const f3 = all.filter(function (s) { return getBandForFreq(s.freq) === 'FM3'; });
+
+        if (cntAll) cntAll.textContent = all.length;
+        if (cntFM1) cntFM1.textContent = f1.length;
+        if (cntFM2) cntFM2.textContent = f2.length;
+        if (cntFM3) cntFM3.textContent = f3.length;
+
+        let list = all;
+        if (activeFilter === 'FM1') list = f1;
+        else if (activeFilter === 'FM2') list = f2;
+        else if (activeFilter === 'FM3') list = f3;
+
+        const q = (searchQuery || '').trim().toLowerCase();
+        if (q) {
+          list = list.filter(function (s) {
+            return (s.name || '').toLowerCase().indexOf(q) !== -1 ||
+                   (s.city || '').toLowerCase().indexOf(q) !== -1 ||
+                   s.freq.toFixed(1).indexOf(q) !== -1;
+          });
+        }
+
+        if (!list.length) {
+          presetList.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:18px; color:#a8a29e; font-size:12px;">Tidak ada stasiun yang cocok di filter ini.</div>';
+          return;
+        }
+
+        const warmed = getWarmedStationIds();
+        let html = '';
+        list.forEach(function (st) {
+          const isCur = activeStation && activeStation.id === st.id;
+          const isCust = st.id.indexOf('cust-') === 0;
+          const bLbl = BANDS[getBandForFreq(st.freq)].label;
+          const bolt = warmed.has(st.id) ? '<span class="warm-bolt" title="Siap Instan (Pre-Warmed)">⚡</span>' : '';
+          const del = isCust ? '<button type="button" class="del-btn" data-del="' + st.id + '" title="Hapus stasiun kustom">🗑️</button>' : '';
+
+          html +=
+            '<div class="station-card' + (isCur ? ' is-current' : '') + '">' +
+              '<button type="button" class="station-card-btn" data-tune="' + st.freq.toFixed(1) + '">' +
+                '<div class="st-name">' + st.name.replace(/</g, '&lt;') + '</div>' +
+                '<div class="st-meta">' + bLbl + ' &bull; ' + (st.city || 'Indonesia').replace(/</g, '&lt;') + '</div>' +
+              '</button>' +
+              '<div class="st-right">' +
+                bolt +
+                '<span class="freq-chip">' + st.freq.toFixed(1) + '</span>' +
+                del +
+              '</div>' +
+            '</div>';
+        });
+        presetList.innerHTML = html;
+      }
+
+      // Sebar stasiun hasil API ke FM1–FM3 (64.0 – 124.0 MHz) dengan jarak minimal 0.2 MHz
+      function distributeStationsAcrossDial(rawList) {
+        const usedFreqs = customStations.map(function (c) { return c.freq; });
+        const result = [];
+        const total = rawList.length;
+        if (!total) return result;
+
+        // Rentang 64.4 – 123.6 MHz
+        const minF = 64.4;
+        const maxF = 123.6;
+        const step = Math.max(0.2, (maxF - minF) / Math.max(total, 1));
+
+        rawList.forEach(function (item, idx) {
+          let f = Math.round((minF + idx * step) * 10) / 10;
+          while (usedFreqs.some(function (u) { return Math.abs(u - f) < 0.19; }) && f <= 123.8) {
+            f = Math.round((f + 0.2) * 10) / 10;
+          }
+          if (f > 123.8) return;
+          usedFreqs.push(f);
+          result.push({
+            id: 'api-' + idx + '-' + Date.now(),
+            freq: f,
+            name: (item.name || 'Radio FM').trim().slice(0, 44),
+            city: (item.state || item.tags || 'Indonesia').split(',')[0].trim().slice(0, 26) || 'Indonesia',
+            url: item.url_resolved || item.url
+          });
+        });
+
+        return result;
+      }
+
+      const API_MIRRORS = [
+        'https://de1.api.radio-browser.info',
+        'https://nl1.api.radio-browser.info',
+        'https://at1.api.radio-browser.info'
+      ];
+
+      async function fetchWithMirrorFailover(path) {
+        let lastErr = null;
+        for (let i = 0; i < API_MIRRORS.length; i++) {
+          try {
+            const ctrl = new AbortController();
+            const timer = setTimeout(function () { ctrl.abort(); }, 7000);
+            const res = await fetch(API_MIRRORS[i] + path, { signal: ctrl.signal });
+            clearTimeout(timer);
+            if (res.ok) return await res.json();
+          } catch (err) {
+            lastErr = err;
+          }
+        }
+        throw lastErr || new Error('Gagal menghubungi server direktori');
+      }
+
+      async function scanRegionStations(regionName) {
+        const cleanRegion = (regionName || 'Nasional').trim();
+        const isNational = cleanRegion.toLowerCase() === 'nasional' || cleanRegion.toLowerCase() === 'nasional (top)';
+
+        btnScanRegion.disabled = true;
+        if (scanIcon) scanIcon.classList.add('spin');
+        showToast('Memindai stasiun FM ' + (isNational ? 'Nasional Indonesia' : cleanRegion) + '...');
+
+        try {
+          const path = '/json/stations/search?countrycode=ID&hidebroken=true&order=clickcount&reverse=true&limit=400';
+          const data = await fetchWithMirrorFailover(path);
+
+          // Filter HTTPS sehat (lastcheckok=1) & hindari duplikat URL
+          const seenUrl = new Set();
+          let filtered = (Array.isArray(data) ? data : []).filter(function (s) {
+            const u = (s.url_resolved || s.url || '').trim();
+            if (!u || u.indexOf('https://') !== 0) return false;
+            if (s.lastcheckok === 0) return false;
+            if (seenUrl.has(u)) return false;
+            seenUrl.add(u);
+            return true;
+          });
+
+          if (!isNational) {
+            const kw = cleanRegion.toLowerCase();
+            // Alias wilayah populer agar hasil makin akurat
+            const aliases = [kw];
+            if (kw === 'yogyakarta' || kw === 'jogja') aliases.push('jogja', 'yogya', 'diy', 'sleman', 'bantul');
+            if (kw === 'solo' || kw === 'surakarta') aliases.push('solo', 'surakarta');
+            if (kw === 'denpasar' || kw === 'bali') aliases.push('bali', 'denpasar');
+
+            filtered = filtered.filter(function (s) {
+              const hay = ((s.name || '') + ' ' + (s.state || '') + ' ' + (s.tags || '')).toLowerCase();
+              return aliases.some(function (a) { return hay.indexOf(a) !== -1; });
+            });
+          }
+
+          const capped = filtered.slice(0, 90);
+          if (!capped.length) {
+            showToast('Belum ditemukan stream HTTPS aktif untuk "' + cleanRegion + '". Coba kota lain atau tambah manual.');
+            return;
+          }
+
+          baseStations = distributeStationsAcrossDial(capped);
+          activeRegion = isNational ? 'Nasional (Live)' : cleanRegion;
+
+          // Update highlight chip kota
+          if (cityChips) {
+            cityChips.querySelectorAll('.city-chip').forEach(function (btn) {
+              const c = (btn.dataset.city || '').toLowerCase();
+              btn.classList.toggle('active', c === cleanRegion.toLowerCase() || (isNational && c === 'nasional'));
+            });
+          }
+
+          renderDialDots();
+          renderPresetList();
+
+          // Pindah otomatis ke stasiun pertama hasil scan
+          if (baseStations.length) {
+            glideToFreq(baseStations[0].freq, isPowerOn && audioUnlocked, 280);
+          }
+
+          showToast('Berhasil memuat ' + baseStations.length + ' stasiun FM wilayah ' + activeRegion + '!');
+        } catch (err) {
+          showToast('Gagal memindai server Radio Browser. Periksa koneksi internet.');
+        } finally {
+          btnScanRegion.disabled = false;
+          if (scanIcon) scanIcon.classList.remove('spin');
+        }
+      }
+
+      // =======================================================
+      // 12. INTERAKSI KENOP, DIAL, SAKELAR & TOMBOL
+      // =======================================================
+      // Sakelar OFF | ON
+      document.querySelectorAll('[data-power]').forEach(function (btn) {
+        on(btn, 'click', function () {
+          setPower(btn.dataset.power === 'ON');
+        });
+      });
+
+      // Sakelar FM1 | FM2 | FM3
+      document.querySelectorAll('[data-band]').forEach(function (btn) {
+        on(btn, 'click', function () {
+          setBand(btn.dataset.band, false);
+        });
+      });
+
+      // 4 Tombol Tekan: MODE (Squelch), |<<, >||, >>|
+      on(btnModeSquelch, 'click', function () {
+        unlockAudioEngine();
+        playClick(680);
+        isSquelchOn = !isSquelchOn;
+        btnModeSquelch.classList.toggle('is-active', isSquelchOn);
+        updateTuner(false);
+        showToast(isSquelchOn ? 'Squelch ON (Desis FM dibisukan)' : 'Squelch OFF (Desis FM analog aktif)');
+      });
+
+      on(btnPlayPause, 'click', function () {
+        if (!isPowerOn) {
+          setPower(true);
+          return;
+        }
+        unlockAudioEngine();
+        playClick(620);
+        isMuted = !isMuted;
+        btnPlayPause.classList.toggle('is-active', isMuted);
+        if (isMuted) {
+          if (activeDeck && activeDeck.el) activeDeck.el.muted = true;
+          setStaticLevel(0);
+        } else {
+          if (activeStation) {
+            playStation(activeStation, 1);
+          } else {
+            updateTuner(true);
+          }
+        }
+        updateStatusUI();
+      });
+
+      function seekStation(dir) {
+        if (!isPowerOn) setPower(true);
+        unlockAudioEngine();
+        playClick(dir > 0 ? 740 : 540);
+        const all = getAllStations();
+        if (!all.length) return;
+        const curFreq = bandFreqs[activeBand];
+        let target = null;
+        if (dir > 0) {
+          target = all.find(function (s) { return s.freq > curFreq + 0.05; }) || all[0];
+        } else {
+          const rev = all.slice().reverse();
+          target = rev.find(function (s) { return s.freq < curFreq - 0.05; }) || all[all.length - 1];
+        }
+        if (target) glideToFreq(target.freq, true, 220);
+      }
+
+      on(btnSeekPrev, 'click', function () { seekStation(-1); });
+      on(btnSeekNext, 'click', function () { seekStation(1); });
+
+      // Kenop VOLUME (Drag mouse/touch + Scroll wheel)
+      function bindRotaryKnob(el, onDelta, onRelease) {
+        let dragging = false;
+        let lastX = 0;
+        let lastY = 0;
+
+        function start(x, y) {
+          dragging = true;
+          lastX = x;
+          lastY = y;
+          unlockAudioEngine();
+        }
+        function move(x, y) {
+          if (!dragging) return;
+          const dx = x - lastX;
+          const dy = lastY - y;
+          lastX = x;
+          lastY = y;
+          onDelta(dx + dy);
+        }
+        function end() {
+          if (!dragging) return;
+          dragging = false;
+          if (onRelease) onRelease();
+        }
+
+        on(el, 'mousedown', function (e) { e.preventDefault(); start(e.clientX, e.clientY); });
+        on(window, 'mousemove', function (e) { move(e.clientX, e.clientY); });
+        on(window, 'mouseup', end);
+
+        on(el, 'touchstart', function (e) {
+          if (e.touches.length) {
+            e.preventDefault();
+            start(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: false });
+        on(window, 'touchmove', function (e) {
+          if (dragging && e.touches.length) {
+            move(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: true });
+        on(window, 'touchend', end);
+
+        on(el, 'wheel', function (e) {
+          e.preventDefault();
+          unlockAudioEngine();
+          onDelta(e.deltaY < 0 ? 6 : -6);
+          if (onRelease) onRelease();
+        }, { passive: false });
+      }
+
+      bindRotaryKnob(volumeKnob, function (delta) {
+        volume = clamp(volume + delta * 0.006, 0, 1);
+        syncVolumeUI();
+      });
+
+      bindRotaryKnob(tuningKnob, function (delta) {
+        if (!isPowerOn) setPower(true);
+        snapLocked = false;
+        const cfg = BANDS[activeBand];
+        tuningKnobAngle += delta * 2.2;
+        if (tuningCap) tuningCap.style.transform = 'rotate(' + tuningKnobAngle.toFixed(1) + 'deg)';
+        bandFreqs[activeBand] = clamp(bandFreqs[activeBand] + delta * 0.04, cfg.min, cfg.max);
+        updateTuner(true);
+      }, applyMagneticSnap);
+
+      // Klik / geser langsung pada kaca dial
+      (function bindDialDrag() {
+        let dragging = false;
+        function setFromClientX(clientX) {
+          if (!isPowerOn) setPower(true);
+          unlockAudioEngine();
+          const rect = dialWindow.getBoundingClientRect();
+          const padL = window.innerWidth >= 640 ? 44 : 30;
+          const padR = window.innerWidth >= 640 ? 38 : 28;
+          const pct = clamp((clientX - (rect.left + padL)) / Math.max(10, rect.width - padL - padR), 0, 1);
+          const cfg = BANDS[activeBand];
+          snapLocked = false;
+          bandFreqs[activeBand] = cfg.min + pct * (cfg.max - cfg.min);
+          updateTuner(true);
+        }
+
+        on(dialWindow, 'mousedown', function (e) { dragging = true; setFromClientX(e.clientX); });
+        on(window, 'mousemove', function (e) { if (dragging) setFromClientX(e.clientX); });
+        on(window, 'mouseup', function () { if (dragging) { dragging = false; applyMagneticSnap(); } });
+
+        on(dialWindow, 'touchstart', function (e) {
+          if (e.touches.length) {
+            e.preventDefault();
+            dragging = true;
+            setFromClientX(e.touches[0].clientX);
+          }
+        }, { passive: false });
+        on(window, 'touchmove', function (e) {
+          if (dragging && e.touches.length) setFromClientX(e.touches[0].clientX);
+        }, { passive: true });
+        on(window, 'touchend', function () {
+          if (dragging) { dragging = false; applyMagneticSnap(); }
+        });
+      })();
+
+      // Chip Kota & Tombol Scan Kota
+      on(cityChips, 'click', function (e) {
+        const btn = e.target.closest('.city-chip');
+        if (!btn) return;
+        const city = btn.dataset.city;
+        if (cityFreeInput) cityFreeInput.value = city === 'Nasional' ? '' : city;
+        scanRegionStations(city);
+      });
+
+      on(btnScanRegion, 'click', function () {
+        const val = (cityFreeInput && cityFreeInput.value.trim()) ? cityFreeInput.value.trim() : 'Nasional';
+        scanRegionStations(val);
+      });
+
+      on(cityFreeInput, 'keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          btnScanRegion.click();
+        }
+      });
+
+      // Filter Tabs & Search
+      const filterTabs = $('filterTabs');
+      on(filterTabs, 'click', function (e) {
+        const btn = e.target.closest('.filter-tab');
+        if (!btn) return;
+        activeFilter = btn.dataset.filter || 'ALL';
+        filterTabs.querySelectorAll('.filter-tab').forEach(function (b) {
+          b.classList.toggle('active', b === btn);
+        });
+        renderPresetList();
+      });
+
+      on(searchInput, 'input', function () {
+        searchQuery = searchInput.value || '';
+        renderPresetList();
+      });
+
+      // Toggle Turbo Pre-Warm
+      on(btnTurboToggle, 'click', function () {
+        isTurboOn = !isTurboOn;
+        btnTurboToggle.classList.toggle('off', !isTurboOn);
+        if (turboLabel) turboLabel.textContent = isTurboOn ? '⚡ Turbo Pre-Warm: ON' : '⚡ Turbo Pre-Warm: OFF';
+        prewarmNeighbors(activeStation);
+        showToast(isTurboOn ? 'Turbo Pre-Warm ON (Pindah stasiun tetangga instan)' : 'Turbo Pre-Warm OFF (Mode hemat kuota)');
+      });
+
+      // Klik Stasiun / Hapus Stasiun Kustom
+      on(presetList, 'click', function (e) {
+        const delBtn = e.target.closest('[data-del]');
+        if (delBtn) {
+          const id = delBtn.dataset.del;
+          customStations = customStations.filter(function (s) { return s.id !== id; });
+          saveCustom();
+          renderDialDots();
+          renderPresetList();
+          showToast('Stasiun kustom dihapus.');
+          return;
+        }
+        const tuneBtn = e.target.closest('[data-tune]');
+        if (tuneBtn) {
+          const f = parseFloat(tuneBtn.dataset.tune);
+          if (!isNaN(f)) {
+            if (!isPowerOn) setPower(true);
+            unlockAudioEngine();
+            isMuted = false;
+            if (btnPlayPause) btnPlayPause.classList.remove('is-active');
+            glideToFreq(f, true, 240);
+          }
+        }
+      });
+
+      // =======================================================
+      // 13. MODAL HELPERS, NAMA PANGGILAN, BACA SAYA & WA 1-KLIK
+      // =======================================================
+      function openModal(el) { if (el) el.classList.add('open'); }
+      function closeModal(el) {
+        if (el === customModal) stopTestAudio();
+        if (el) el.classList.remove('open');
+      }
+
+      // Modal Nama Panggilanmu
+      on(btnNickname, 'click', function () {
+        inpNickname.value = userNickname;
+        nickPreviewText.textContent = getBrandDisplayName();
+        openModal(nicknameModal);
+        setTimeout(function () { inpNickname.focus(); }, 60);
+      });
+
+      on(inpNickname, 'input', function () {
+        const v = (inpNickname.value || '').trim();
+        nickPreviewText.textContent = (v ? v : 'fatur62') + ' classic FM';
+      });
+
+      on(nicknameForm, 'submit', function (e) {
+        e.preventDefault();
+        userNickname = (inpNickname.value || '').trim().slice(0, 14);
+        if (userNickname) safeStorageSet(STORAGE_NICK_KEY, userNickname);
+        else safeStorageRemove(STORAGE_NICK_KEY);
+        applyBrandName();
+        closeModal(nicknameModal);
+        showToast('Plat krom radio diubah menjadi: ' + getBrandDisplayName());
+      });
+
+      on(btnResetNick, 'click', function () {
+        userNickname = '';
+        safeStorageRemove(STORAGE_NICK_KEY);
+        inpNickname.value = '';
+        nickPreviewText.textContent = 'fatur62 classic FM';
+        applyBrandName();
+        closeModal(nicknameModal);
+        showToast('Nama radio dikembalikan ke fatur62 classic FM');
+      });
+
+      on(btnCloseNick, 'click', function () { closeModal(nicknameModal); });
+      on(nicknameModal, 'click', function (e) { if (e.target === nicknameModal) closeModal(nicknameModal); });
+
+      // Modal Baca Saya
+      on(btnReadme, 'click', function () { openModal(readmeModal); });
+      on(btnCloseReadme, 'click', function () { closeModal(readmeModal); });
+      on(btnOkReadme, 'click', function () { closeModal(readmeModal); });
+      on(readmeModal, 'click', function (e) { if (e.target === readmeModal) closeModal(readmeModal); });
+
+      // Bagikan WA 1-KLIK LANGSUNG (Opsi A: URL bersih tanpa ?nama=...)
+      on(btnShareWa, 'click', function () {
+        playClick(700);
+        const brand = getBrandDisplayName();
+        const stName = activeStation ? activeStation.name : 'Radio FM Indonesia';
+        const fTxt = bandFreqs[activeBand].toFixed(1) + ' MHz';
+        const cleanUrl = (window.location.origin && window.location.origin !== 'null')
+          ? (window.location.origin + window.location.pathname)
+          : window.location.href.split('?')[0];
+
+        const msg =
+          '📻 Lagi santai dengerin siaran di *' + brand + '*!\n' +
+          '🎵 Sekarang lagi muter: *' + stName + '* (' + fTxt + ')\n' +
+          'Yuk cobain radio tuner klasik ini:\n' + cleanUrl;
+
+        window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+      });
+
+      // =======================================================
+      // 14. MODAL TAMBAH STASIUN (AUTO-KONVERTER RADIO GARDEN)
+      // =======================================================
+      const testAudio = document.createElement('audio');
+      testAudio.preload = 'none';
+      testAudio.playsInline = true;
+      let isTestingAudio = false;
+
+      function setTestStatus(msg, cls) {
+        if (!testStreamStatus) return;
+        testStreamStatus.textContent = msg || '';
+        testStreamStatus.className = 'test-stream-status' + (cls ? ' ' + cls : '');
+      }
+
+      function stopTestAudio() {
+        isTestingAudio = false;
+        try {
+          testAudio.pause();
+          testAudio.removeAttribute('src');
+          testAudio.load();
+        } catch (e) {}
+        if (btnTestStream) btnTestStream.textContent = '🔊 Tes Suara';
+        setTestStatus('', '');
+      }
+
+      testAudio.addEventListener('playing', function () {
+        if (isTestingAudio) setTestStatus('✅ Suara aktif! Siap disimpan.', 'ok');
+      });
+
+      testAudio.addEventListener('error', function () {
+        if (isTestingAudio) {
+          isTestingAudio = false;
+          if (btnTestStream) btnTestStream.textContent = '🔊 Tes Suara';
+          setTestStatus('⚠️ Gagal memutar (server offline atau redirect HTTP non-aman).', 'err');
+        }
+      });
+
+      function parseRadioGardenUrl(raw) {
+        const str = (raw || '').trim();
+        const match = str.match(/radio\.garden\/listen\/([^\/?#]+)\/([A-Za-z0-9_-]+)/i);
+        if (!match) return null;
+
+        const slug = match[1];
+        const stationId = match[2];
+        const streamUrl = 'https://radio.garden/api/ara/content/listen/' + stationId + '/channel.mp3';
+
+        let detectedFreq = null;
+        const freqMatch = slug.match(/(?:^|[^0-9])(6[4-9]|[7-9][0-9]|1[0-1][0-9]|12[0-4])[-.](\d)(?:$|[^0-9])/);
+        if (freqMatch) {
+          const val = parseFloat(freqMatch[1] + '.' + freqMatch[2]);
+          if (val >= 64.0 && val <= 124.0) detectedFreq = val;
+        }
+
+        const formattedSlug = slug.replace(/(6[4-9]|[7-9][0-9]|1[0-1][0-9]|12[0-4])-(\d)(?=$|-)/g, '$1.$2');
+        const upperWords = { fm: 'FM', am: 'AM', rri: 'RRI', id: 'ID' };
+        const cleanName = formattedSlug
+          .split('-')
+          .filter(Boolean)
+          .map(function (w) {
+            const lw = w.toLowerCase();
+            if (upperWords[lw]) return upperWords[lw];
+            return w.charAt(0).toUpperCase() + w.slice(1);
+          })
+          .join(' ');
+
+        return { stationId: stationId, streamUrl: streamUrl, name: cleanName, freq: detectedFreq };
+      }
+
+      function handleUrlInputChange() {
+        const raw = (inpUrl.value || '').trim();
+        const rg = parseRadioGardenUrl(raw);
+
+        if (rg) {
+          rgDetectText.textContent = '🌿 Link Radio Garden terdeteksi! Otomatis diubah ke stream audio (ID: ' + rg.stationId + ')';
+          rgConvertedUrl.textContent = rg.streamUrl;
+          rgDetectBox.classList.remove('hidden');
+          httpWarnBox.classList.add('hidden');
+
+          if (!inpName.value.trim() && rg.name) inpName.value = rg.name;
+          if ((!inpFreq.value.trim() || inpFreq.dataset.autofilled === '1') && rg.freq !== null) {
+            inpFreq.value = rg.freq.toFixed(1);
+            inpFreq.dataset.autofilled = '1';
+            const b = getBandForFreq(rg.freq);
+            inpBand.value = b;
+            inpFreq.min = BANDS[b].min;
+            inpFreq.max = BANDS[b].max;
+          }
+        } else {
+          rgDetectBox.classList.add('hidden');
+          httpWarnBox.classList.toggle('hidden', !/^http:\/\//i.test(raw));
+        }
+      }
+
+      on(inpUrl, 'input', handleUrlInputChange);
+      on(inpUrl, 'paste', function () { setTimeout(handleUrlInputChange, 10); });
+      on(inpFreq, 'input', function () { inpFreq.dataset.autofilled = '0'; });
+
+      on(btnTestStream, 'click', function () {
+        if (isTestingAudio) {
+          stopTestAudio();
+          return;
+        }
+        const raw = (inpUrl.value || '').trim();
+        if (!raw) {
+          setTestStatus('Tempel alamat stream atau link Radio Garden dulu.', 'err');
+          return;
+        }
+        const rg = parseRadioGardenUrl(raw);
+        const targetUrl = rg ? rg.streamUrl : raw;
+        if (!/^https?:\/\//i.test(targetUrl)) {
+          setTestStatus('URL harus diawali https://', 'err');
+          return;
+        }
+
+        if (activeDeck && activeDeck.el && !activeDeck.el.paused) activeDeck.el.muted = true;
+        setStaticLevel(0);
+
+        isTestingAudio = true;
+        btnTestStream.textContent = '⏹️ Stop Tes';
+        setTestStatus('⏳ Menghubungkan...', 'wait');
+
+        testAudio.src = targetUrl;
+        testAudio.volume = Math.max(0.5, volume);
+        const p = testAudio.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(function () {
+            if (isTestingAudio) {
+              isTestingAudio = false;
+              btnTestStream.textContent = '🔊 Tes Suara';
+              setTestStatus('⚠️ Gagal memutar (server offline atau redirect HTTP non-aman).', 'err');
+            }
+          });
+        }
+      });
+
+      on(btnOpenCustom, 'click', function () {
+        stopTestAudio();
+        rgDetectBox.classList.add('hidden');
+        httpWarnBox.classList.add('hidden');
+        inpBand.value = activeBand;
+        const cfg = BANDS[activeBand];
+        inpFreq.min = cfg.min;
+        inpFreq.max = cfg.max;
+        inpFreq.value = '';
+        inpFreq.dataset.autofilled = '1';
+        openModal(customModal);
+      });
+
+      on(inpBand, 'change', function () {
+        const cfg = BANDS[inpBand.value];
+        inpFreq.min = cfg.min;
+        inpFreq.max = cfg.max;
+        inpFreq.value = ((cfg.min + cfg.max) / 2).toFixed(1);
+        inpFreq.dataset.autofilled = '0';
+      });
+
+      on(btnCloseCustom, 'click', function () { closeModal(customModal); });
+      on(btnCancelCustom, 'click', function () { closeModal(customModal); });
+      on(customModal, 'click', function (e) { if (e.target === customModal) closeModal(customModal); });
+
+      on(customForm, 'submit', function (e) {
+        e.preventDefault();
+        stopTestAudio();
+
+        const rawUrl = (inpUrl.value || '').trim();
+        const rg = parseRadioGardenUrl(rawUrl);
+        const url = rg ? rg.streamUrl : rawUrl;
+        const name = (inpName.value || '').trim() || (rg ? rg.name : '');
+        const city = (inpCity.value || '').trim() || (rg ? 'Radio Garden' : 'Custom FM');
+        const freqRaw = parseFloat(inpFreq.value);
+
+        if (url.indexOf('https://') !== 0) {
+          showToast('URL stream wajib menggunakan protokol https://');
+          return;
+        }
+        if (isNaN(freqRaw) || freqRaw < 64.0 || freqRaw > 124.0) {
+          showToast('Frekuensi harus berada di antara 64.0 dan 124.0 MHz');
+          return;
+        }
+
+        const freq = Math.round(freqRaw * 10) / 10;
+        const newSt = { id: 'cust-' + Date.now(), freq: freq, name: name, city: city, url: url };
+        customStations.push(newSt);
+        saveCustom();
+        customForm.reset();
+        rgDetectBox.classList.add('hidden');
+        httpWarnBox.classList.add('hidden');
+        closeModal(customModal);
+
+        if (!isPowerOn) setPower(true);
+        unlockAudioEngine();
+        isMuted = false;
+        glideToFreq(freq, true, 260);
+        renderDialDots();
+        renderPresetList();
+        showToast('Stasiun "' + name + '" (' + freq.toFixed(1) + ' MHz) disimpan!');
+      });
+
+      // =======================================================
+      // 15. INISIALISASI AWAL
+      // =======================================================
+      loadNickname();
+      loadCustom();
+      renderGrilleSlats();
+      renderDialDots();
+      renderPresetList();
+      syncVolumeUI();
+      updateTuner(false);
+      animateAudioVisuals();
+    });
+  </script>
+</body>
+</html>
+```
